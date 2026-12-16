@@ -1,0 +1,1737 @@
+{
+  "schemaVersion": "1.0",
+  "collectedAt": "2026-12-01T12:00:00Z",
+  "synthetic": true,
+  "wallets": [
+    {
+      "id": "demo",
+      "label": "Demo wallet",
+      "address": "0x1111111111111111111111111111111111111111"
+    }
+  ],
+  "blocks": {
+    "1": 23950000,
+    "8453": 39100000
+  },
+  "positions": [
+    {
+      "id": "aave-usdc",
+      "label": "Aave v3 USDC",
+      "wallet": "demo",
+      "protocol": "aave-v3",
+      "chainId": 1,
+      "tokenAddress": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "venueAddress": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "balanceToken": {
+        "v": 30000,
+        "f": "pos:aave-usdc.balanceToken"
+      },
+      "valueUsd": {
+        "v": 30000,
+        "f": "pos:aave-usdc.valueUsd"
+      },
+      "sharePrice": null,
+      "apy": {
+        "stated": {
+          "v": 0.045,
+          "f": "pos:aave-usdc.apy.stated"
+        },
+        "base": {
+          "v": 0.045,
+          "f": "pos:aave-usdc.apy.base"
+        },
+        "reward": null,
+        "kind": "yield"
+      }
+    },
+    {
+      "id": "steakhouse-usdc",
+      "label": "Steakhouse USDC",
+      "wallet": "demo",
+      "protocol": "morpho-vault-v1",
+      "chainId": 1,
+      "tokenAddress": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "venueAddress": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "balanceToken": {
+        "v": 20000,
+        "f": "pos:steakhouse-usdc.balanceToken"
+      },
+      "valueUsd": {
+        "v": 25000,
+        "f": "pos:steakhouse-usdc.valueUsd"
+      },
+      "sharePrice": {
+        "v": 1.25,
+        "f": "pos:steakhouse-usdc.sharePrice"
+      },
+      "apy": {
+        "stated": {
+          "v": 0.052,
+          "f": "pos:steakhouse-usdc.apy.stated"
+        },
+        "base": {
+          "v": 0.048,
+          "f": "pos:steakhouse-usdc.apy.base"
+        },
+        "reward": {
+          "v": 0.004,
+          "f": "pos:steakhouse-usdc.apy.reward"
+        },
+        "realized30d": {
+          "v": 0.049,
+          "f": "pos:steakhouse-usdc.apy.realized30d"
+        },
+        "realizedSource": "history",
+        "kind": "yield"
+      }
+    },
+    {
+      "id": "hightide-usdc",
+      "label": "Hightide USDC (fictional)",
+      "wallet": "demo",
+      "protocol": "morpho-vault-v2",
+      "chainId": 1,
+      "tokenAddress": "0x2222222222222222222222222222222222222222",
+      "venueAddress": "0x2222222222222222222222222222222222222222",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "balanceToken": {
+        "v": 19531.25,
+        "f": "pos:hightide-usdc.balanceToken"
+      },
+      "valueUsd": {
+        "v": 20000,
+        "f": "pos:hightide-usdc.valueUsd"
+      },
+      "sharePrice": {
+        "v": 1.024,
+        "f": "pos:hightide-usdc.sharePrice"
+      },
+      "apy": {
+        "stated": {
+          "v": 0.118,
+          "f": "pos:hightide-usdc.apy.stated"
+        },
+        "base": {
+          "v": 0.09,
+          "f": "pos:hightide-usdc.apy.base"
+        },
+        "reward": {
+          "v": 0.028,
+          "f": "pos:hightide-usdc.apy.reward"
+        },
+        "realized30d": {
+          "v": 0.071,
+          "f": "pos:hightide-usdc.apy.realized30d"
+        },
+        "realizedSource": "history",
+        "kind": "yield"
+      }
+    },
+    {
+      "id": "sky-susds",
+      "label": "Sky Savings USDS",
+      "wallet": "demo",
+      "protocol": "erc4626",
+      "chainId": 1,
+      "tokenAddress": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "venueAddress": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "denomAssetAddress": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+      "balanceToken": {
+        "v": 12500,
+        "f": "pos:sky-susds.balanceToken"
+      },
+      "valueUsd": {
+        "v": 15000,
+        "f": "pos:sky-susds.valueUsd"
+      },
+      "sharePrice": {
+        "v": 1.2,
+        "f": "pos:sky-susds.sharePrice"
+      },
+      "apy": {
+        "stated": {
+          "v": 0.065,
+          "f": "pos:sky-susds.apy.stated"
+        },
+        "base": {
+          "v": 0.065,
+          "f": "pos:sky-susds.apy.base"
+        },
+        "reward": null,
+        "kind": "yield"
+      }
+    },
+    {
+      "id": "wsteth",
+      "label": "wstETH",
+      "wallet": "demo",
+      "protocol": "erc20",
+      "chainId": 1,
+      "tokenAddress": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "venueAddress": null,
+      "denomAssetAddress": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "balanceToken": {
+        "v": 1.75,
+        "f": "pos:wsteth.balanceToken"
+      },
+      "valueUsd": {
+        "v": 7000,
+        "f": "pos:wsteth.valueUsd"
+      },
+      "sharePrice": null,
+      "apy": {
+        "stated": null,
+        "base": null,
+        "reward": null,
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "usdc-idle-base",
+      "label": "USDC on Base",
+      "wallet": "demo",
+      "protocol": "erc20",
+      "chainId": 8453,
+      "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "venueAddress": null,
+      "denomAssetAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "balanceToken": {
+        "v": 3000,
+        "f": "pos:usdc-idle-base.balanceToken"
+      },
+      "valueUsd": {
+        "v": 3000,
+        "f": "pos:usdc-idle-base.valueUsd"
+      },
+      "sharePrice": null,
+      "apy": {
+        "stated": null,
+        "base": null,
+        "reward": null,
+        "kind": "none"
+      }
+    }
+  ],
+  "venues": [
+    {
+      "chainId": 1,
+      "address": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "label": "Aave v3 USDC (Ethereum)",
+      "protocol": "aave-v3",
+      "kind": "aave-reserve",
+      "protocolSlug": "aave-v3",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "curatorAddress": null,
+      "pooled": true,
+      "tvlUsd": {
+        "v": 3000000000,
+        "f": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.tvlUsd"
+      },
+      "utilization": {
+        "v": 0.78,
+        "f": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.utilization"
+      },
+      "freeUsd": {
+        "v": 660000000,
+        "f": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.freeUsd"
+      },
+      "paused": false,
+      "frozen": false,
+      "url": "https://app.aave.com/reserve-overview/?underlyingAsset=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&marketName=proto_mainnet_v3",
+      "allocations": [
+        {
+          "market": "aave-v3-usdc-wsteth",
+          "allocationUsd": {
+            "v": 1800000000,
+            "f": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-wsteth.usd"
+          }
+        },
+        {
+          "market": "aave-v3-usdc-cbbtc",
+          "allocationUsd": {
+            "v": 1200000000,
+            "f": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-cbbtc.usd"
+          }
+        }
+      ],
+      "pending": [],
+      "pool": {
+        "id": "aave-v3:1",
+        "collateralUsd": {
+          "v": 20000000000,
+          "f": "aave:1:pool.collateralUsd"
+        },
+        "debtUsd": {
+          "v": 9000000000,
+          "f": "aave:1:pool.debtUsd"
+        },
+        "liquidationThreshold": {
+          "v": 0.8,
+          "f": "aave:1:pool.liquidationThreshold"
+        }
+      }
+    },
+    {
+      "chainId": 1,
+      "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "label": "Steakhouse USDC",
+      "protocol": "morpho",
+      "kind": "morpho-vault-v1",
+      "protocolSlug": "morpho",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "curatorAddress": "0xcccccccccccccccccccccccccccccccccccccccc",
+      "pooled": false,
+      "tvlUsd": {
+        "v": 400000000,
+        "f": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.tvlUsd"
+      },
+      "utilization": null,
+      "freeUsd": {
+        "v": 280000000,
+        "f": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.freeUsd"
+      },
+      "paused": false,
+      "frozen": false,
+      "url": "https://app.morpho.org/ethereum/vault/0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "allocations": [
+        {
+          "market": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "allocationUsd": {
+            "v": 180000000,
+            "f": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.usd"
+          }
+        },
+        {
+          "market": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "allocationUsd": {
+            "v": 140000000,
+            "f": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.usd"
+          }
+        },
+        {
+          "market": null,
+          "allocationUsd": {
+            "v": 80000000,
+            "f": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.idle.usd"
+          },
+          "role": "idle"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "chainId": 1,
+      "address": "0x2222222222222222222222222222222222222222",
+      "label": "Hightide USDC (fictional)",
+      "protocol": "morpho",
+      "kind": "morpho-vault-v2",
+      "protocolSlug": "morpho",
+      "denomAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "curatorAddress": "0xdddddddddddddddddddddddddddddddddddddddd",
+      "pooled": false,
+      "tvlUsd": {
+        "v": 80000000,
+        "f": "venue:1:0x2222222222222222222222222222222222222222.tvlUsd"
+      },
+      "utilization": null,
+      "freeUsd": {
+        "v": 8000000,
+        "f": "venue:1:0x2222222222222222222222222222222222222222.freeUsd"
+      },
+      "paused": false,
+      "frozen": false,
+      "allocations": [
+        {
+          "market": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+          "allocationUsd": {
+            "v": 32000000,
+            "f": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.usd"
+          }
+        },
+        {
+          "market": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "allocationUsd": {
+            "v": 24000000,
+            "f": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.usd"
+          }
+        },
+        {
+          "market": "0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+          "allocationUsd": {
+            "v": 16000000,
+            "f": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.usd"
+          }
+        },
+        {
+          "market": null,
+          "allocationUsd": {
+            "v": 8000000,
+            "f": "venue:1:0x2222222222222222222222222222222222222222.alloc.idle.usd"
+          },
+          "role": "idle"
+        }
+      ],
+      "pending": [
+        {
+          "kind": "cap-change",
+          "description": "Supply cap of yUSD-demo / USDC raised from $40M to $60M",
+          "executableAt": "2026-12-04T12:00:00Z",
+          "market": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+          "f": "venue:1:0x2222222222222222222222222222222222222222.pending.0",
+          "effect": {
+            "kind": "supply-cap",
+            "market": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+            "fromUsd": {
+              "v": 40000000,
+              "f": "venue:1:0x2222222222222222222222222222222222222222.pending.0.fromUsd"
+            },
+            "toUsd": {
+              "v": 60000000,
+              "f": "venue:1:0x2222222222222222222222222222222222222222.pending.0.toUsd"
+            }
+          },
+          "revocable": true
+        }
+      ]
+    },
+    {
+      "chainId": 1,
+      "address": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "label": "Sky Savings USDS (sUSDS)",
+      "protocol": "erc4626",
+      "kind": "erc4626",
+      "protocolSlug": "sky",
+      "denomAssetAddress": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+      "curatorAddress": null,
+      "pooled": false,
+      "tvlUsd": {
+        "v": 2000000000,
+        "f": "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.tvlUsd"
+      },
+      "utilization": null,
+      "freeUsd": {
+        "v": 2000000000,
+        "f": "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.freeUsd"
+      },
+      "paused": false,
+      "frozen": false,
+      "url": "https://app.sky.money/",
+      "allocations": [],
+      "pending": []
+    }
+  ],
+  "markets": [
+    {
+      "chainId": 1,
+      "key": "aave-v3-usdc-wsteth",
+      "label": "Aave v3 USDC pool · wstETH collateral (pro-rata)",
+      "protocol": "aave-v3",
+      "pooled": true,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "oracleAddress": "0x6666666666666666666666666666666666666666",
+      "supplyUsd": null,
+      "borrowUsd": null,
+      "collateralUsd": null,
+      "lltv": null,
+      "utilization": null
+    },
+    {
+      "chainId": 1,
+      "key": "aave-v3-usdc-cbbtc",
+      "label": "Aave v3 USDC pool · cbBTC collateral (pro-rata)",
+      "protocol": "aave-v3",
+      "pooled": true,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x5555555555555555555555555555555555555555",
+      "oracleAddress": "0x6666666666666666666666666666666666666666",
+      "supplyUsd": null,
+      "borrowUsd": null,
+      "collateralUsd": null,
+      "lltv": null,
+      "utilization": null
+    },
+    {
+      "chainId": 1,
+      "key": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "label": "wstETH / USDC (86%)",
+      "protocol": "morpho",
+      "pooled": false,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "oracleAddress": "0x7777777777777777777777777777777777777777",
+      "supplyUsd": {
+        "v": 400000000,
+        "f": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.supplyUsd"
+      },
+      "borrowUsd": {
+        "v": 300000000,
+        "f": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.borrowUsd"
+      },
+      "collateralUsd": {
+        "v": 600000000,
+        "f": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.collateralUsd"
+      },
+      "lltv": {
+        "v": 0.86,
+        "f": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.lltv"
+      },
+      "utilization": {
+        "v": 0.75,
+        "f": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.utilization"
+      }
+    },
+    {
+      "chainId": 1,
+      "key": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "label": "cbBTC / USDC (86%)",
+      "protocol": "morpho",
+      "pooled": false,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x5555555555555555555555555555555555555555",
+      "oracleAddress": "0x8888888888888888888888888888888888888888",
+      "supplyUsd": {
+        "v": 500000000,
+        "f": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.supplyUsd"
+      },
+      "borrowUsd": {
+        "v": 400000000,
+        "f": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.borrowUsd"
+      },
+      "collateralUsd": {
+        "v": 900000000,
+        "f": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.collateralUsd"
+      },
+      "lltv": {
+        "v": 0.86,
+        "f": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.lltv"
+      },
+      "utilization": {
+        "v": 0.8,
+        "f": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.utilization"
+      }
+    },
+    {
+      "chainId": 1,
+      "key": "0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "label": "yUSD-demo / USDC (91.5%)",
+      "protocol": "morpho",
+      "pooled": false,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x3333333333333333333333333333333333333333",
+      "oracleAddress": "0x9999999999999999999999999999999999999999",
+      "supplyUsd": {
+        "v": 50000000,
+        "f": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.supplyUsd"
+      },
+      "borrowUsd": {
+        "v": 45000000,
+        "f": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.borrowUsd"
+      },
+      "collateralUsd": {
+        "v": 52000000,
+        "f": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.collateralUsd"
+      },
+      "lltv": {
+        "v": 0.915,
+        "f": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.lltv"
+      },
+      "utilization": {
+        "v": 0.9,
+        "f": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.utilization"
+      }
+    },
+    {
+      "chainId": 1,
+      "key": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "label": "sUSDS / USDC (96.5%)",
+      "protocol": "morpho",
+      "pooled": false,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "oracleAddress": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "supplyUsd": {
+        "v": 200000000,
+        "f": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.supplyUsd"
+      },
+      "borrowUsd": {
+        "v": 170000000,
+        "f": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.borrowUsd"
+      },
+      "collateralUsd": {
+        "v": 185000000,
+        "f": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.collateralUsd"
+      },
+      "lltv": {
+        "v": 0.965,
+        "f": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.lltv"
+      },
+      "utilization": {
+        "v": 0.85,
+        "f": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.utilization"
+      }
+    },
+    {
+      "chainId": 1,
+      "key": "0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+      "label": "wstETH / USDC (86%) · Hightide",
+      "protocol": "morpho",
+      "pooled": false,
+      "loanAssetAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateralAssetAddress": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "oracleAddress": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "supplyUsd": {
+        "v": 300000000,
+        "f": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.supplyUsd"
+      },
+      "borrowUsd": {
+        "v": 240000000,
+        "f": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.borrowUsd"
+      },
+      "collateralUsd": {
+        "v": 330000000,
+        "f": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.collateralUsd"
+      },
+      "lltv": {
+        "v": 0.86,
+        "f": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.lltv"
+      },
+      "utilization": {
+        "v": 0.8,
+        "f": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.utilization"
+      }
+    }
+  ],
+  "facts": {
+    "pos:aave-usdc.balanceToken": {
+      "id": "pos:aave-usdc.balanceToken",
+      "value": 30000,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:aave-usdc.valueUsd": {
+      "id": "pos:aave-usdc.valueUsd",
+      "value": 30000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:aave-usdc.apy.stated": {
+      "id": "pos:aave-usdc.apy.stated",
+      "value": 0.045,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:aave-usdc.apy.base": {
+      "id": "pos:aave-usdc.apy.base",
+      "value": 0.045,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.balanceToken": {
+      "id": "pos:steakhouse-usdc.balanceToken",
+      "value": 20000,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.valueUsd": {
+      "id": "pos:steakhouse-usdc.valueUsd",
+      "value": 25000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.sharePrice": {
+      "id": "pos:steakhouse-usdc.sharePrice",
+      "value": 1.25,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.apy.stated": {
+      "id": "pos:steakhouse-usdc.apy.stated",
+      "value": 0.052,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.apy.base": {
+      "id": "pos:steakhouse-usdc.apy.base",
+      "value": 0.048,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.apy.reward": {
+      "id": "pos:steakhouse-usdc.apy.reward",
+      "value": 0.004,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.balanceToken": {
+      "id": "pos:hightide-usdc.balanceToken",
+      "value": 19531.25,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.valueUsd": {
+      "id": "pos:hightide-usdc.valueUsd",
+      "value": 20000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.sharePrice": {
+      "id": "pos:hightide-usdc.sharePrice",
+      "value": 1.024,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.apy.stated": {
+      "id": "pos:hightide-usdc.apy.stated",
+      "value": 0.118,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.apy.base": {
+      "id": "pos:hightide-usdc.apy.base",
+      "value": 0.09,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:hightide-usdc.apy.reward": {
+      "id": "pos:hightide-usdc.apy.reward",
+      "value": 0.028,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:sky-susds.balanceToken": {
+      "id": "pos:sky-susds.balanceToken",
+      "value": 12500,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:sky-susds.valueUsd": {
+      "id": "pos:sky-susds.valueUsd",
+      "value": 15000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:sky-susds.sharePrice": {
+      "id": "pos:sky-susds.sharePrice",
+      "value": 1.2,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:sky-susds.apy.stated": {
+      "id": "pos:sky-susds.apy.stated",
+      "value": 0.065,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:sky-susds.apy.base": {
+      "id": "pos:sky-susds.apy.base",
+      "value": 0.065,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:wsteth.balanceToken": {
+      "id": "pos:wsteth.balanceToken",
+      "value": 1.75,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:wsteth.valueUsd": {
+      "id": "pos:wsteth.valueUsd",
+      "value": 7000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:usdc-idle-base.balanceToken": {
+      "id": "pos:usdc-idle-base.balanceToken",
+      "value": 3000,
+      "unit": "token",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:usdc-idle-base.valueUsd": {
+      "id": "pos:usdc-idle-base.valueUsd",
+      "value": 3000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.tvlUsd": {
+      "id": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.tvlUsd",
+      "value": 3000000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.utilization": {
+      "id": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.utilization",
+      "value": 0.78,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.freeUsd": {
+      "id": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.freeUsd",
+      "value": 660000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-wsteth.usd": {
+      "id": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-wsteth.usd",
+      "value": 1800000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-cbbtc.usd": {
+      "id": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c.alloc.aave-v3-usdc-cbbtc.usd",
+      "value": 1200000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.tvlUsd": {
+      "id": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.tvlUsd",
+      "value": 400000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.freeUsd": {
+      "id": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.freeUsd",
+      "value": 280000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.usd": {
+      "id": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.usd",
+      "value": 180000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.usd": {
+      "id": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.usd",
+      "value": 140000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.idle.usd": {
+      "id": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb.alloc.idle.usd",
+      "value": 80000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.tvlUsd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.tvlUsd",
+      "value": 80000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.freeUsd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.freeUsd",
+      "value": 8000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.usd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.usd",
+      "value": 32000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.usd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.usd",
+      "value": 24000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.usd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.alloc.0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.usd",
+      "value": 16000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.alloc.idle.usd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.alloc.idle.usd",
+      "value": 8000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.pending.0": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.pending.0",
+      "value": "Supply cap of yUSD-demo / USDC raised from $40M to $60M",
+      "unit": "text",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.tvlUsd": {
+      "id": "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.tvlUsd",
+      "value": 2000000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.freeUsd": {
+      "id": "venue:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd.freeUsd",
+      "value": 2000000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.supplyUsd": {
+      "id": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.supplyUsd",
+      "value": 400000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.borrowUsd": {
+      "id": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.borrowUsd",
+      "value": 300000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.collateralUsd": {
+      "id": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.collateralUsd",
+      "value": 600000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.lltv": {
+      "id": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.lltv",
+      "value": 0.86,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.utilization": {
+      "id": "market:1:0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.utilization",
+      "value": 0.75,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.supplyUsd": {
+      "id": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.supplyUsd",
+      "value": 500000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.borrowUsd": {
+      "id": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.borrowUsd",
+      "value": 400000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.collateralUsd": {
+      "id": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.collateralUsd",
+      "value": 900000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.lltv": {
+      "id": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.lltv",
+      "value": 0.86,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.utilization": {
+      "id": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2.utilization",
+      "value": 0.8,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.supplyUsd": {
+      "id": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.supplyUsd",
+      "value": 50000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.borrowUsd": {
+      "id": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.borrowUsd",
+      "value": 45000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.collateralUsd": {
+      "id": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.collateralUsd",
+      "value": 52000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.lltv": {
+      "id": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.lltv",
+      "value": 0.915,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.utilization": {
+      "id": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1.utilization",
+      "value": 0.9,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.supplyUsd": {
+      "id": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.supplyUsd",
+      "value": 200000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.borrowUsd": {
+      "id": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.borrowUsd",
+      "value": 170000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.collateralUsd": {
+      "id": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.collateralUsd",
+      "value": 185000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.lltv": {
+      "id": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.lltv",
+      "value": 0.965,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.utilization": {
+      "id": "market:1:0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2.utilization",
+      "value": 0.85,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.supplyUsd": {
+      "id": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.supplyUsd",
+      "value": 300000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.borrowUsd": {
+      "id": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.borrowUsd",
+      "value": 240000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.collateralUsd": {
+      "id": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.collateralUsd",
+      "value": 330000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.lltv": {
+      "id": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.lltv",
+      "value": 0.86,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.utilization": {
+      "id": "market:1:0xb3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3.utilization",
+      "value": 0.8,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "aave:1:pool.collateralUsd": {
+      "id": "aave:1:pool.collateralUsd",
+      "value": 20000000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "aave:1:pool.debtUsd": {
+      "id": "aave:1:pool.debtUsd",
+      "value": 9000000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "aave:1:pool.liquidationThreshold": {
+      "id": "aave:1:pool.liquidationThreshold",
+      "value": 0.8,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic demo value"
+      }
+    },
+    "pos:steakhouse-usdc.apy.realized30d": {
+      "id": "pos:steakhouse-usdc.apy.realized30d",
+      "value": 0.049,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic realised 30-day yield (spec §10.1)"
+      }
+    },
+    "pos:hightide-usdc.apy.realized30d": {
+      "id": "pos:hightide-usdc.apy.realized30d",
+      "value": 0.071,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic realised 30-day yield (spec §10.1)"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.pending.0.fromUsd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.pending.0.fromUsd",
+      "value": 40000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic pending cap: current supply cap"
+      }
+    },
+    "venue:1:0x2222222222222222222222222222222222222222.pending.0.toUsd": {
+      "id": "venue:1:0x2222222222222222222222222222222222222222.pending.0.toUsd",
+      "value": 60000000,
+      "unit": "usd",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic pending cap: proposed supply cap"
+      }
+    },
+    "reference.usd.1": {
+      "id": "reference.usd.1",
+      "value": 0.045,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic reference rate: demo Aave v3 USDC supply APY"
+      }
+    },
+    "reference.usd.8453": {
+      "id": "reference.usd.8453",
+      "value": 0.045,
+      "unit": "ratio",
+      "asOf": "2026-12-01T12:00:00Z",
+      "confidence": "exact",
+      "source": {
+        "kind": "fixture",
+        "note": "synthetic reference rate: demo Aave v3 USDC supply APY"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fixture",
+      "label": "Synthetic demo fixtures",
+      "ok": true,
+      "fetchedAt": "2026-12-01T12:00:00Z",
+      "error": null
+    }
+  ],
+  "registry": {
+    "assets": [
+      {
+        "chainId": 1,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "symbol": "USDC",
+        "name": "USDC",
+        "kind": "fiat-stable",
+        "issuer": {
+          "slug": "circle",
+          "name": "Circle"
+        },
+        "backing": [],
+        "source": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+        "reviewedAt": "2026-11-20",
+        "priceGroup": "usd"
+      },
+      {
+        "chainId": 8453,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "symbol": "USDC",
+        "name": "USDC (Base)",
+        "kind": "fiat-stable",
+        "issuer": {
+          "slug": "circle",
+          "name": "Circle"
+        },
+        "backing": [],
+        "source": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+        "reviewedAt": "2026-11-20",
+        "priceGroup": "usd"
+      },
+      {
+        "chainId": 1,
+        "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+        "symbol": "wstETH",
+        "name": "wstETH",
+        "kind": "lst",
+        "issuer": {
+          "slug": "lido",
+          "name": "Lido"
+        },
+        "backing": [],
+        "source": "https://docs.lido.fi/deployed-contracts/",
+        "reviewedAt": "2026-11-20",
+        "priceGroup": "eth"
+      },
+      {
+        "chainId": 1,
+        "address": "0x5555555555555555555555555555555555555555",
+        "symbol": "cbBTC",
+        "name": "cbBTC (demo address)",
+        "kind": "wrapped",
+        "issuer": {
+          "slug": "coinbase",
+          "name": "Coinbase"
+        },
+        "backing": [],
+        "source": "synthetic:demo address, official cbBTC address not confirmed at stage 0",
+        "reviewedAt": "2026-11-20",
+        "priceGroup": "btc"
+      },
+      {
+        "chainId": 1,
+        "address": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+        "symbol": "sUSDS",
+        "name": "sUSDS",
+        "kind": "vault-share",
+        "issuer": {
+          "slug": "sky",
+          "name": "Sky"
+        },
+        "backing": [
+          {
+            "target": {
+              "kind": "asset",
+              "address": "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+            },
+            "share": 1,
+            "source": "https://chainlog.skyeco.com/api/mainnet/active.json"
+          }
+        ],
+        "source": "https://chainlog.skyeco.com/api/mainnet/active.json",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+        "symbol": "USDS",
+        "name": "USDS",
+        "kind": "crypto-stable",
+        "issuer": {
+          "slug": "sky",
+          "name": "Sky"
+        },
+        "backing": [
+          {
+            "target": {
+              "kind": "opaque",
+              "slug": "sky-reserves-demo",
+              "label": "Sky reserves: RWA, PSM and crypto vaults (demo)"
+            },
+            "share": 1,
+            "source": "synthetic:demo backing split"
+          }
+        ],
+        "source": "https://chainlog.skyeco.com/api/mainnet/active.json",
+        "reviewedAt": "2026-11-20",
+        "priceGroup": "usd"
+      },
+      {
+        "chainId": 1,
+        "address": "0x3333333333333333333333333333333333333333",
+        "symbol": "yUSD-demo",
+        "name": "yUSD-demo",
+        "kind": "synthetic",
+        "issuer": {
+          "slug": "yield-demo",
+          "name": "Yield Protocol (fictional)"
+        },
+        "backing": [
+          {
+            "target": {
+              "kind": "opaque",
+              "slug": "offchain-fund-demo",
+              "label": "Off-chain fund manager (fictional)"
+            },
+            "share": 0.6,
+            "source": "synthetic:fictional asset"
+          },
+          {
+            "target": {
+              "kind": "asset",
+              "address": "0x4444444444444444444444444444444444444444"
+            },
+            "share": 0.4,
+            "source": "synthetic:fictional asset"
+          }
+        ],
+        "source": "synthetic:fictional asset",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0x4444444444444444444444444444444444444444",
+        "symbol": "rUSD-demo",
+        "name": "rUSD-demo",
+        "kind": "synthetic",
+        "issuer": {
+          "slug": "reserve-demo",
+          "name": "Reserve Protocol (fictional)"
+        },
+        "backing": [
+          {
+            "target": {
+              "kind": "asset",
+              "address": "0x3333333333333333333333333333333333333333"
+            },
+            "share": 0.5,
+            "source": "synthetic:fictional asset"
+          },
+          {
+            "target": {
+              "kind": "asset",
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            },
+            "share": 0.5,
+            "source": "synthetic:fictional asset"
+          }
+        ],
+        "source": "synthetic:fictional asset",
+        "reviewedAt": "2026-08-15"
+      }
+    ],
+    "oracles": [
+      {
+        "chainId": 1,
+        "address": "0x6666666666666666666666666666666666666666",
+        "kind": "market",
+        "provider": "Chainlink via AaveOracle",
+        "label": "Aave v3 price oracle (demo address)",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0x7777777777777777777777777777777777777777",
+        "kind": "market",
+        "provider": "Chainlink",
+        "label": "Morpho Chainlink oracle wstETH/USDC (demo address)",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0x8888888888888888888888888888888888888888",
+        "kind": "market",
+        "provider": "Chainlink",
+        "label": "Morpho Chainlink oracle cbBTC/USDC (demo address)",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0x9999999999999999999999999999999999999999",
+        "kind": "fixed",
+        "provider": "Hightide (fictional)",
+        "label": "Fixed price yUSD-demo = $1.00 (fictional)",
+        "source": "synthetic:fictional oracle",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "nav",
+        "provider": "sUSDS rate provider",
+        "label": "sUSDS NAV oracle (demo address)",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "kind": "market",
+        "provider": "Chainlink",
+        "label": "Chainlink wstETH/USD for Hightide (demo address)",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      }
+    ],
+    "curators": [
+      {
+        "chainId": 1,
+        "address": "0xcccccccccccccccccccccccccccccccccccccccc",
+        "slug": "steakhouse",
+        "name": "Steakhouse Financial",
+        "source": "synthetic:demo address",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "chainId": 1,
+        "address": "0xdddddddddddddddddddddddddddddddddddddddd",
+        "slug": "hightide-demo",
+        "name": "Hightide Capital (fictional)",
+        "source": "synthetic:fictional curator",
+        "reviewedAt": "2026-11-20"
+      }
+    ]
+  },
+  "reference": {
+    "usd": {
+      "1": {
+        "v": 0.045,
+        "f": "reference.usd.1"
+      },
+      "8453": {
+        "v": 0.045,
+        "f": "reference.usd.8453"
+      }
+    }
+  }
+}

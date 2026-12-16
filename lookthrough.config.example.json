@@ -1,0 +1,35 @@
+{
+  "wallets": [{ "id": "main", "label": "Main wallet", "address": "0x1111111111111111111111111111111111111111" }],
+  "positions": [
+    {
+      "protocol": "aave-v3",
+      "id": "aave-usdc",
+      "wallet": "main",
+      "chainId": 1,
+      "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "protocol": "morpho-vault-v1",
+      "id": "steakhouse-usdc",
+      "wallet": "main",
+      "chainId": 1,
+      "vault": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+    },
+    {
+      "protocol": "erc4626",
+      "id": "sky-susds",
+      "wallet": "main",
+      "chainId": 1,
+      "vault": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "protocolSlug": "sky"
+    },
+    {
+      "protocol": "erc20",
+      "id": "usdc-base",
+      "wallet": "main",
+      "chainId": 8453,
+      "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+    }
+  ],
+  "rpcEnv": { "1": "LOOKTHROUGH_RPC_1", "8453": "LOOKTHROUGH_RPC_8453" }
+}

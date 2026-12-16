@@ -1,0 +1,22 @@
+# Curator records (PRD §6.3): the address a vault reports as its curator.
+
+- chainId: 1
+  address: "0x827e86072b06674a077f592a531dce4590adecdb"
+  slug: steakhouse
+  name: Steakhouse Financial
+  source: https://api.morpho.org/v0/vaults-v1/1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x3f32bc09d41ee699844f8296e806417d6bf61bba"
+  slug: sky-money
+  name: Sky Money
+  source: https://api.morpho.org/v0/curators
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x75178137d3b4b9a0f771e0e149b00fb8167ba325"
+  slug: hyperithm
+  name: Hyperithm
+  source: https://api.morpho.org/v0/curators
+  reviewedAt: "2026-12-10"

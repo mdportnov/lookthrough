@@ -1,0 +1,170 @@
+{
+  "snapshotId": "demo",
+  "shocks": [
+    {
+      "type": "oracle_failure",
+      "oracleId": "oracle:1:0x6666666666666666666666666666666666666666"
+    }
+  ],
+  "assumptions": {
+    "liquidationEfficiency": 0.9,
+    "ltvProfile": "market-average"
+  },
+  "totalLossUsd": {
+    "v": 0,
+    "low": 0,
+    "high": 0
+  },
+  "totalLossShare": {
+    "v": 0,
+    "low": 0,
+    "high": 0
+  },
+  "positions": [
+    {
+      "positionId": "aave-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 30000,
+      "path": []
+    },
+    {
+      "positionId": "steakhouse-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "hightide-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "sky-susds",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "wsteth",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "usdc-idle-base",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    }
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "nodeId": "oracle:1:0x6666666666666666666666666666666666666666",
+      "viaEdgeId": null,
+      "rule": "shock_origin",
+      "lossShare": 1,
+      "lossUsd": 0,
+      "formula": "oracle fails: borrowable liquidity is drained; bound: the whole supply",
+      "inputs": {},
+      "lossUsdHigh": 0
+    }
+  ],
+  "notModelled": [
+    {
+      "nodeId": "market:1:aave-v3-usdc-cbbtc",
+      "reason": "Shared Aave pool: an oracle failure is not modelled without an index of pool users.",
+      "code": "pooled-oracle",
+      "usd": 12000,
+      "positionIds": [
+        "aave-usdc"
+      ]
+    },
+    {
+      "nodeId": "market:1:aave-v3-usdc-wsteth",
+      "reason": "Shared Aave pool: an oracle failure is not modelled without an index of pool users.",
+      "code": "pooled-oracle",
+      "usd": 18000,
+      "positionIds": [
+        "aave-usdc"
+      ]
+    },
+    {
+      "nodeId": "wallet:demo",
+      "reason": "Exit order is not modelled: withdrawals made before bad debt is realised are not modelled (phase 2).",
+      "code": "exit-order",
+      "usd": null,
+      "positionIds": []
+    }
+  ],
+  "resultKind": "not-modelled",
+  "basis": {
+    "low": "average borrower health, no liquidations",
+    "v": "as specified",
+    "high": "borrowers at the liquidation limit"
+  },
+  "affectedUsd": 0,
+  "unaffectedUsd": 100000,
+  "notModelledUsd": 30000
+}

@@ -1,0 +1,186 @@
+{
+  "from": {
+    "id": "demo",
+    "asOf": "2026-12-01T12:00:00Z"
+  },
+  "to": {
+    "id": "demo~future-2026-12-04T120000Z-high",
+    "asOf": "2026-12-01T12:00:00Z"
+  },
+  "totals": {
+    "value": {
+      "fromUsd": 100000,
+      "toUsd": 100000,
+      "deltaUsd": 0,
+      "flowUsd": 0,
+      "yieldUsd": 0,
+      "priceUsd": 0
+    },
+    "unattributedUsd": 0,
+    "withdrawableNow": {
+      "fromUsd": 100000,
+      "toUsd": 100000
+    }
+  },
+  "positions": [],
+  "exposure": [
+    {
+      "axis": "collateral",
+      "nodeId": "asset:1:0x3333333333333333333333333333333333333333",
+      "label": "yUSD-demo",
+      "change": "changed",
+      "fromUsd": 8000,
+      "toUsd": 15000,
+      "deltaUsd": 7000,
+      "fromShare": 0.08,
+      "toShare": 0.15,
+      "deltaShare": 0.07
+    },
+    {
+      "axis": "issuer",
+      "nodeId": "issuer:yield-demo",
+      "label": "Yield Protocol (fictional)",
+      "change": "changed",
+      "fromUsd": 8000,
+      "toUsd": 15000,
+      "deltaUsd": 7000,
+      "fromShare": 0.08,
+      "toShare": 0.15,
+      "deltaShare": 0.07
+    },
+    {
+      "axis": "oracle",
+      "nodeId": "oracle:1:0x9999999999999999999999999999999999999999",
+      "label": "Fixed price yUSD-demo = $1.00 (fictional)",
+      "change": "changed",
+      "fromUsd": 8000,
+      "toUsd": 15000,
+      "deltaUsd": 7000,
+      "fromShare": 0.08,
+      "toShare": 0.15,
+      "deltaShare": 0.07
+    },
+    {
+      "axis": "collateral",
+      "nodeId": "asset:1:0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "label": "sUSDS",
+      "change": "changed",
+      "fromUsd": 6000,
+      "toUsd": 3000,
+      "deltaUsd": -3000,
+      "fromShare": 0.06,
+      "toShare": 0.03,
+      "deltaShare": -0.03
+    },
+    {
+      "axis": "issuer",
+      "nodeId": "issuer:sky",
+      "label": "Sky",
+      "change": "changed",
+      "fromUsd": 21000,
+      "toUsd": 18000,
+      "deltaUsd": -3000,
+      "fromShare": 0.21,
+      "toShare": 0.18,
+      "deltaShare": -0.03
+    },
+    {
+      "axis": "oracle",
+      "nodeId": "oracle:1:0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "sUSDS NAV oracle (demo address)",
+      "change": "changed",
+      "fromUsd": 6000,
+      "toUsd": 3000,
+      "deltaUsd": -3000,
+      "fromShare": 0.06,
+      "toShare": 0.03,
+      "deltaShare": -0.03
+    },
+    {
+      "axis": "issuer",
+      "nodeId": "issuer:reserve-demo",
+      "label": "Reserve Protocol (fictional)",
+      "change": "changed",
+      "fromUsd": 3200,
+      "toUsd": 6000,
+      "deltaUsd": 2800,
+      "fromShare": 0.032,
+      "toShare": 0.06,
+      "deltaShare": 0.028
+    },
+    {
+      "axis": "collateral",
+      "nodeId": "asset:1:0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "label": "wstETH",
+      "change": "changed",
+      "fromUsd": 33250,
+      "toUsd": 31250,
+      "deltaUsd": -2000,
+      "fromShare": 0.3325,
+      "toShare": 0.3125,
+      "deltaShare": -0.02
+    },
+    {
+      "axis": "issuer",
+      "nodeId": "issuer:lido",
+      "label": "Lido",
+      "change": "changed",
+      "fromUsd": 40250,
+      "toUsd": 38250,
+      "deltaUsd": -2000,
+      "fromShare": 0.4025,
+      "toShare": 0.3825,
+      "deltaShare": -0.02
+    },
+    {
+      "axis": "oracle",
+      "nodeId": "oracle:1:0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "label": "Chainlink wstETH/USD for Hightide (demo address)",
+      "change": "changed",
+      "fromUsd": 4000,
+      "toUsd": 2000,
+      "deltaUsd": -2000,
+      "fromShare": 0.04,
+      "toShare": 0.02,
+      "deltaShare": -0.02
+    }
+  ],
+  "structure": [
+    {
+      "kind": "pending-gone",
+      "venueId": "venue:1:0x2222222222222222222222222222222222222222",
+      "nodeId": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "positionIds": [
+        "hightide-usdc"
+      ],
+      "text": "Hightide USDC (fictional): Supply cap of yUSD-demo / USDC raised from $40M to $60M (no longer queued: revoked or replaced)."
+    }
+  ],
+  "signals": [
+    {
+      "change": "severity-changed",
+      "code": "backing-loop",
+      "nodeId": "asset:1:0x4444444444444444444444444444444444444444",
+      "title": "rUSD-demo: backing loop",
+      "fromSeverity": 2,
+      "toSeverity": 3
+    },
+    {
+      "change": "severity-changed",
+      "code": "fixed-oracle-market",
+      "nodeId": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "title": "yUSD-demo / USDC: fixed oracle",
+      "fromSeverity": 2,
+      "toSeverity": 3
+    },
+    {
+      "change": "resolved",
+      "code": "pending-change",
+      "nodeId": "venue:1:0x2222222222222222222222222222222222222222",
+      "title": "Hightide USDC (fictional): change queued",
+      "fromSeverity": 3,
+      "toSeverity": null
+    }
+  ],
+  "exit": []
+}

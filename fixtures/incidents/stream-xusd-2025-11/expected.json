@@ -1,0 +1,160 @@
+{
+  "datasetId": "stream-xusd-2025-11",
+  "rulesCommit": "43607a0a6387",
+  "frames": 235,
+  "resultSha256": "b817f77c492015e772e0ba1dc58031edd02ff597074e40e45cdcf93d783850ed",
+  "firstFlags": [
+    {
+      "code": "oracle-market-divergence",
+      "origin": "phase-2",
+      "t": "2025-10-27T00:00:00Z",
+      "severity": 3,
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d"
+    },
+    {
+      "code": "unknown-backing",
+      "origin": "phase-1",
+      "t": "2025-10-27T00:00:00Z",
+      "severity": 4,
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d"
+    },
+    {
+      "code": "low-exit",
+      "origin": "phase-1",
+      "t": "2025-11-04T12:00:00Z",
+      "severity": 3,
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d"
+    },
+    {
+      "code": "share-price-drop",
+      "origin": "phase-1",
+      "t": "2025-11-11T15:00:00Z",
+      "severity": 4,
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d"
+    },
+    {
+      "code": "unknown-backing",
+      "origin": "phase-1",
+      "t": "2025-10-27T00:00:00Z",
+      "severity": 4,
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf"
+    },
+    {
+      "code": "oracle-market-divergence",
+      "origin": "phase-2",
+      "t": "2025-11-03T16:00:00Z",
+      "severity": 3,
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf"
+    },
+    {
+      "code": "low-exit",
+      "origin": "phase-1",
+      "t": "2025-11-04T08:00:00Z",
+      "severity": 2,
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf"
+    },
+    {
+      "code": "vault-lost-assets",
+      "origin": "phase-2",
+      "t": "2025-11-13T16:00:00Z",
+      "severity": 4,
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf"
+    }
+  ],
+  "outcome": [
+    {
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "t": "2025-11-11T15:00:00Z",
+      "lossShare": {
+        "v": 0.03563108272911897,
+        "low": 0.03563108272911897,
+        "high": 0.03563108272911897
+      },
+      "source": "pos:usual-boosted-usdc-1.sharePrice"
+    },
+    {
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+      "t": "2025-11-13T16:00:00Z",
+      "lossShare": {
+        "v": 0.21684019287305287,
+        "low": 0.1424175113720064,
+        "high": 0.21684019287305287
+      },
+      "source": "venue:42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf.lostAssetsUsd"
+    }
+  ],
+  "leadTime": [
+    {
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "phase1Hours": 375,
+      "allHours": 375
+    },
+    {
+      "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+      "phase1Hours": 424,
+      "allHours": 424
+    }
+  ],
+  "misses": [
+    {
+      "text": "The registry as of t0 did not know that sdeUSD is backed by deUSD, which had lent to Stream; the tool saw unknown backing, not Stream exposure.",
+      "why": "Backing chains of unregistered assets are not discovered automatically; the link to Stream is not inferred in the replay.",
+      "source": "https://www.theblock.co/post/377961/elixir-sunsets-deusd-synthetic-stablecoin-following-stream-finance-unwinding-aims-for-full-redemptions"
+    },
+    {
+      "text": "The first public warnings, on 2025-10-28, were analyst threads off chain.",
+      "why": "The tool reads chains and protocol APIs, not social media or news.",
+      "source": "https://rekt.news/loop-contagion"
+    },
+    {
+      "text": "Euler, Silo, Gearbox and other venues with Stream exposure (about $285M in total by one estimate) are not in this replay.",
+      "why": "Only Morpho vaults are covered by an adapter, and the addresses of the other venues are not confirmed from primary sources.",
+      "source": "https://www.theblock.co/news/defi/2025-11-04-analysts-map-285m-in-potential-exposure-across-defi-after-stream-finances-93m-loss-377491"
+    },
+    {
+      "text": "Usual Boosted USDC lost money through a forced removal of the sdeUSD/USDC market, not through bad debt socialised inside the market, so the stressed estimate uses a different mechanism from the one that happened.",
+      "why": "The stress engine models price falls and liquidations in markets; a curator's removal of a market with supply still in it is not a modelled mechanism.",
+      "source": "https://etherscan.io/tx/0xa7bc35245a324b8e179b56ca52e8a4cb65f7cb08e582c89d9687f77d1d9f8ec5"
+    },
+    {
+      "text": "nav-oracle-market (phase-1) did not flag Usual Boosted USDC before the loss (2025-11-11T15:00:00Z).",
+      "why": "The registry as of t0 has no record for 24 of the 24 market oracles Usual Boosted USDC lent through, so their kind is unknown and the rule cannot fire on them."
+    },
+    {
+      "text": "fixed-oracle-market (phase-1) did not flag Usual Boosted USDC before the loss (2025-11-11T15:00:00Z).",
+      "why": "The registry as of t0 has no record for 24 of the 24 market oracles Usual Boosted USDC lent through, so their kind is unknown and the rule cannot fire on them."
+    },
+    {
+      "text": "vault-lost-assets (phase-2) did not flag Usual Boosted USDC before the loss (2025-11-11T15:00:00Z).",
+      "why": "Usual Boosted USDC is MetaMorpho v1.0: it has no lostAssets(), a realised loss goes straight into the share price."
+    },
+    {
+      "text": "On the first frame unknown-backing already flagged 12 collateral assets of Usual Boosted USDC at severity 2 or more (96.8% of the position together).",
+      "why": "The rule fires for every collateral without a registry record at t0. It says the backing is unknown; it does not say which of these assets is fragile, so this first flag does not single out the asset that failed."
+    },
+    {
+      "text": "On the last frame before the loss (2025-11-11T14:00:00Z) the pre-registered scenario shocked srUSD and estimated a loss of 25.94% of the deposit (range 25.94%–42.97%); the actual loss was 3.56%.",
+      "why": "The scenario shocks the largest weak collateral by its share of the portfolio (C-25 weak-collateral-break). It does not know which collateral will fail, and a price fall in one market is not the mechanism by which every loss arrives."
+    },
+    {
+      "text": "nav-oracle-market (phase-1) did not flag MEV Capital USDC before the loss (2025-11-13T16:00:00Z).",
+      "why": "The registry as of t0 has no record for 11 of the 11 market oracles MEV Capital USDC lent through, so their kind is unknown and the rule cannot fire on them."
+    },
+    {
+      "text": "fixed-oracle-market (phase-1) did not flag MEV Capital USDC before the loss (2025-11-13T16:00:00Z).",
+      "why": "The registry as of t0 has no record for 11 of the 11 market oracles MEV Capital USDC lent through, so their kind is unknown and the rule cannot fire on them."
+    },
+    {
+      "text": "share-price-drop (phase-1) did not flag MEV Capital USDC before the loss (2025-11-13T16:00:00Z).",
+      "why": "The share price did not fall on any frame: it went from 1.016342 to 1.024334. The loss is not in the share price."
+    },
+    {
+      "text": "On the first frame unknown-backing already flagged 5 collateral assets of MEV Capital USDC at severity 2 or more (99.32% of the position together).",
+      "why": "The rule fires for every collateral without a registry record at t0. It says the backing is unknown; it does not say which of these assets is fragile, so this first flag does not single out the asset that failed."
+    },
+    {
+      "text": "On the last frame before the loss (2025-11-13T12:00:00Z) the pre-registered scenario shocked thBILL and estimated a loss of 40.36% of the deposit (range 40.36%–61.41%); the actual loss was 21.68%.",
+      "why": "The scenario shocks the largest weak collateral by its share of the portfolio (C-25 weak-collateral-break). It does not know which collateral will fail, and a price fall in one market is not the mechanism by which every loss arrives."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "t": "2026-11-29T18:00:00Z",
+    "kind": "announcement",
+    "title": "Synthetic announcement: Hightide pauses withdrawals",
+    "url": "https://example.com/lookthrough-demo",
+    "timeVerified": true,
+    "vault": "1:0x2222222222222222222222222222222222222222"
+  }
+]

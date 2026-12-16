@@ -1,0 +1,7 @@
+[
+  { "t": "2025-10-28T00:00:00Z", "kind": "public-warning", "title": "Analyst threads question Stream's collateral (about $170M backing $530M of loans)", "url": "https://rekt.news/loop-contagion", "timeVerified": false },
+  { "t": "2025-11-04T00:00:00Z", "kind": "announcement", "title": "Stream Finance halts withdrawals after a $93M loss", "url": "https://www.theblock.co/news/ecosystems/2025-11-04-stream-finance-halts-withdrawals-93-million-loss-377400", "timeVerified": false },
+  { "t": "2025-11-06T00:00:00Z", "kind": "announcement", "title": "Elixir sunsets deUSD after Stream's unwinding", "url": "https://www.theblock.co/post/377961/elixir-sunsets-deusd-synthetic-stablecoin-following-stream-finance-unwinding-aims-for-full-redemptions", "timeVerified": false },
+  { "t": "2025-11-11T14:47:11Z", "kind": "onchain", "title": "Usual Boosted USDC: the sdeUSD/USDC market is removed from the withdraw queue (block 23,776,680)", "url": "https://etherscan.io/tx/0xa7bc35245a324b8e179b56ca52e8a4cb65f7cb08e582c89d9687f77d1d9f8ec5", "timeVerified": true, "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d" },
+  { "t": "2025-11-13T14:32:45Z", "kind": "loss-realised", "title": "MEV Capital USDC (Arbitrum): lostAssets() becomes 652,090.51 USDC (first block 399,850,750)", "url": "https://arbiscan.io/block/399850750", "timeVerified": true, "vault": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf" }
+]

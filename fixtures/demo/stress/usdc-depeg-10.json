@@ -1,0 +1,359 @@
+{
+  "snapshotId": "demo",
+  "shocks": [
+    {
+      "type": "asset_default",
+      "assetId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "recovery": 0.9
+    },
+    {
+      "type": "asset_default",
+      "assetId": "asset:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "recovery": 0.9
+    }
+  ],
+  "assumptions": {
+    "liquidationEfficiency": 0.9,
+    "ltvProfile": "market-average"
+  },
+  "totalLossUsd": {
+    "v": 7800,
+    "low": 7800,
+    "high": 7800
+  },
+  "totalLossShare": {
+    "v": 0.078,
+    "low": 0.078,
+    "high": 0.078
+  },
+  "positions": [
+    {
+      "positionId": "aave-usdc",
+      "lossUsd": {
+        "v": 3000,
+        "low": 3000,
+        "high": 3000
+      },
+      "lossShare": {
+        "v": 0.1,
+        "low": 0.1,
+        "high": 0.1
+      },
+      "rules": [
+        "shock_origin",
+        "direct_revaluation",
+        "position_loss"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "rule": "direct_revaluation",
+          "nodeId": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c"
+        },
+        {
+          "rule": "position_loss",
+          "nodeId": "position:aave-usdc"
+        }
+      ]
+    },
+    {
+      "positionId": "steakhouse-usdc",
+      "lossUsd": {
+        "v": 2500,
+        "low": 2500,
+        "high": 2500
+      },
+      "lossShare": {
+        "v": 0.1,
+        "low": 0.1,
+        "high": 0.1
+      },
+      "rules": [
+        "shock_origin",
+        "direct_revaluation",
+        "position_loss"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "rule": "direct_revaluation",
+          "nodeId": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+        },
+        {
+          "rule": "position_loss",
+          "nodeId": "position:steakhouse-usdc"
+        }
+      ]
+    },
+    {
+      "positionId": "hightide-usdc",
+      "lossUsd": {
+        "v": 2000,
+        "low": 2000,
+        "high": 2000
+      },
+      "lossShare": {
+        "v": 0.1,
+        "low": 0.1,
+        "high": 0.1
+      },
+      "rules": [
+        "shock_origin",
+        "direct_revaluation",
+        "position_loss"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "rule": "direct_revaluation",
+          "nodeId": "venue:1:0x2222222222222222222222222222222222222222"
+        },
+        {
+          "rule": "position_loss",
+          "nodeId": "position:hightide-usdc"
+        }
+      ]
+    },
+    {
+      "positionId": "sky-susds",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "wsteth",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "usdc-idle-base",
+      "lossUsd": {
+        "v": 300,
+        "low": 300,
+        "high": 300
+      },
+      "lossShare": {
+        "v": 0.1,
+        "low": 0.1,
+        "high": 0.1
+      },
+      "rules": [
+        "shock_origin",
+        "direct_revaluation"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        {
+          "rule": "direct_revaluation",
+          "nodeId": "position:usdc-idle-base"
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "nodeId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "viaEdgeId": null,
+      "rule": "shock_origin",
+      "lossShare": 0.1,
+      "lossUsd": 7500,
+      "formula": "x = 1 − recovery",
+      "inputs": {
+        "recovery": 0.9
+      },
+      "lossUsdHigh": 7500
+    },
+    {
+      "step": 0,
+      "nodeId": "asset:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "viaEdgeId": null,
+      "rule": "shock_origin",
+      "lossShare": 0.1,
+      "lossUsd": 300,
+      "formula": "x = 1 − recovery",
+      "inputs": {
+        "recovery": 0.9
+      },
+      "lossUsdHigh": 300
+    },
+    {
+      "step": 1,
+      "nodeId": "asset:1:0x4444444444444444444444444444444444444444",
+      "viaEdgeId": "backed_by:asset:1:0x4444444444444444444444444444444444444444>asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "rule": "backing_passthrough",
+      "lossShare": 0.05,
+      "lossUsd": 0,
+      "formula": "drop(B) = s × drop(A)",
+      "inputs": {
+        "s": 0.5,
+        "dropA": 0.1
+      },
+      "lossUsdHigh": 0
+    },
+    {
+      "step": 1,
+      "nodeId": "position:usdc-idle-base",
+      "viaEdgeId": "denominated_in:position:usdc-idle-base>asset:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "rule": "direct_revaluation",
+      "lossShare": 0.1,
+      "lossUsd": 300,
+      "formula": "valueUsd × drop",
+      "inputs": {
+        "valueUsd": 3000,
+        "drop": 0.1
+      },
+      "lossUsdHigh": 300
+    },
+    {
+      "step": 1,
+      "nodeId": "venue:1:0x2222222222222222222222222222222222222222",
+      "viaEdgeId": "denominated_in:venue:1:0x2222222222222222222222222222222222222222>asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "rule": "direct_revaluation",
+      "lossShare": 0.1,
+      "lossUsd": 2000,
+      "formula": "drop",
+      "inputs": {
+        "drop": 0.1
+      },
+      "lossUsdHigh": 2000
+    },
+    {
+      "step": 1,
+      "nodeId": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "viaEdgeId": "denominated_in:venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c>asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "rule": "direct_revaluation",
+      "lossShare": 0.1,
+      "lossUsd": 3000,
+      "formula": "drop",
+      "inputs": {
+        "drop": 0.1
+      },
+      "lossUsdHigh": 3000
+    },
+    {
+      "step": 1,
+      "nodeId": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "viaEdgeId": "denominated_in:venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb>asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "rule": "direct_revaluation",
+      "lossShare": 0.1,
+      "lossUsd": 2500,
+      "formula": "drop",
+      "inputs": {
+        "drop": 0.1
+      },
+      "lossUsdHigh": 2500
+    },
+    {
+      "step": 2,
+      "nodeId": "asset:1:0x3333333333333333333333333333333333333333",
+      "viaEdgeId": "backed_by:asset:1:0x3333333333333333333333333333333333333333>asset:1:0x4444444444444444444444444444444444444444",
+      "rule": "backing_passthrough",
+      "lossShare": 0.02,
+      "lossUsd": 0,
+      "formula": "drop(B) = s × drop(A)",
+      "inputs": {
+        "s": 0.4,
+        "dropA": 0.05
+      },
+      "lossUsdHigh": 0
+    },
+    {
+      "step": 2,
+      "nodeId": "position:aave-usdc",
+      "viaEdgeId": "deposits_into:position:aave-usdc>venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "rule": "position_loss",
+      "lossShare": 0.1,
+      "lossUsd": 3000,
+      "formula": "valueUsd × lossShare_venue",
+      "inputs": {
+        "valueUsd": 30000,
+        "lossShareVenue": 0.1
+      },
+      "lossUsdHigh": 3000
+    },
+    {
+      "step": 2,
+      "nodeId": "position:hightide-usdc",
+      "viaEdgeId": "deposits_into:position:hightide-usdc>venue:1:0x2222222222222222222222222222222222222222",
+      "rule": "position_loss",
+      "lossShare": 0.1,
+      "lossUsd": 2000,
+      "formula": "valueUsd × lossShare_venue",
+      "inputs": {
+        "valueUsd": 20000,
+        "lossShareVenue": 0.1
+      },
+      "lossUsdHigh": 2000
+    },
+    {
+      "step": 2,
+      "nodeId": "position:steakhouse-usdc",
+      "viaEdgeId": "deposits_into:position:steakhouse-usdc>venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "rule": "position_loss",
+      "lossShare": 0.1,
+      "lossUsd": 2500,
+      "formula": "valueUsd × lossShare_venue",
+      "inputs": {
+        "valueUsd": 25000,
+        "lossShareVenue": 0.1
+      },
+      "lossUsdHigh": 2500
+    }
+  ],
+  "notModelled": [
+    {
+      "nodeId": "wallet:demo",
+      "reason": "Exit order is not modelled: withdrawals made before bad debt is realised are not modelled (phase 2).",
+      "code": "exit-order",
+      "usd": null,
+      "positionIds": []
+    }
+  ],
+  "resultKind": "point",
+  "basis": {
+    "low": "as specified",
+    "v": "as specified",
+    "high": "as specified"
+  },
+  "affectedUsd": 78000,
+  "unaffectedUsd": 22000,
+  "notModelledUsd": 0
+}

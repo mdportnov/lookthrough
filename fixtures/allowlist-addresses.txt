@@ -1,0 +1,299 @@
+# 40-hex addresses allowed in tracked files. One per line, lowercase, `#` starts a comment.
+# Real contracts must be confirmed from official protocol docs; the source is noted per line.
+
+# Real contracts (Ethereum mainnet unless noted)
+0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48  # USDC — developers.circle.com/stablecoins/usdc-contract-addresses
+0x833589fcd6edb6e08f4c7c32d4f71b54bda02913  # USDC on Base — developers.circle.com/stablecoins/usdc-contract-addresses
+0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0  # wstETH — docs.lido.fi/deployed-contracts
+0xdc035d45d973e3ec169d2276ddab16f1e407384f  # USDS — chainlog.skyeco.com (key USDS)
+0xa3931d71877c0e7a3148cb7eb4463524fec27fbd  # sUSDS — chainlog.skyeco.com (key SUSDS)
+0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c  # Aave v3 aEthUSDC — bgd-labs/aave-address-book AaveV3Ethereum
+0xbeef01735c132ada46aa9aa4c54623caa92a64cb  # Morpho vault Steakhouse USDC — app.morpho.org
+
+# Public well-known accounts (discovery recordings only; never a user's wallet)
+0x9fc3dc011b461664c835f2527fffb1169b3c213e  # Ethereum Foundation — etherscan.io label "Ethereum Foundation"
+
+# Synthetic placeholders (demo fixtures only; never real contracts)
+0x1111111111111111111111111111111111111111  # demo wallet
+0x2222222222222222222222222222222222222222  # Hightide USDC vault (fictional)
+0x3333333333333333333333333333333333333333  # yUSD-demo (fictional)
+0x4444444444444444444444444444444444444444  # rUSD-demo (fictional)
+0x5555555555555555555555555555555555555555  # cbBTC (demo address: official address not confirmed at stage 0)
+0x6666666666666666666666666666666666666666  # Aave v3 price oracle (demo address)
+0x7777777777777777777777777777777777777777  # Morpho oracle wstETH/USDC (demo address)
+0x8888888888888888888888888888888888888888  # Morpho oracle cbBTC/USDC (demo address)
+0x9999999999999999999999999999999999999999  # Hightide fixed oracle yUSD-demo (fictional)
+0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  # sUSDS NAV oracle (demo address)
+0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  # Chainlink wstETH/USD for Hightide (demo address)
+0xcccccccccccccccccccccccccccccccccccccccc  # Steakhouse curator (demo address)
+0xdddddddddddddddddddddddddddddddddddddddd  # Hightide curator (fictional)
+
+# Real contracts added at stage E (engine): registry records and protocol entry points.
+# Each one was checked on-chain at the recorded block (symbol() or a successful read).
+0x0000000000000000000000000000000000000000  # zero address: Morpho idle market has no collateral/oracle
+0xca11bde05977b3631167028862be2a173976ca11  # Multicall3 (Ethereum, Base) — github.com/mds1/multicall
+0x2f39d218133afab8f2b819b1066c7e434ad94e9e  # Aave v3 PoolAddressesProvider — bgd-labs/aave-address-book AaveV3Ethereum
+0xe20fcbdbffc4dd138ce8b2e6fbb6cb49777ad64d  # Aave v3 PoolAddressesProvider on Base — bgd-labs/aave-address-book AaveV3Base
+0x54586be62e3c3580375ae3723c145253060ca0c2  # Aave v3 AaveOracle — AddressesProvider.getPriceOracle() / AaveV3Ethereum
+0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156  # Aave v3 AaveOracle on Base — AddressesProvider.getPriceOracle() / AaveV3Base
+0xdac17f958d2ee523a2206206994597c13d831ec7  # USDT — tether.to/en/supported-protocols
+0x6b175474e89094c44da98b954eedeac495271d0f  # DAI — chainlog.skyeco.com (key MCD_DAI)
+0xae7ab96520de3a18e5e111b5eaab095312d7fe84  # stETH — docs.lido.fi/deployed-contracts
+0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2  # WETH9 — etherscan.io
+0x4200000000000000000000000000000000000006  # WETH on Base (predeploy) — docs.base.org base-contracts
+0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf  # cbBTC (Ethereum and Base) — coinbase.com/cbbtc
+0x2260fac5e5542a773aa44fbcfedf7c193bc2c599  # WBTC — wbtc.network
+0x827e86072b06674a077f592a531dce4590adecdb  # Steakhouse curator role of steakUSDC — api.morpho.org/v0/vaults-v1
+0x093272c07700d3ca5301c3bf9b3a392624179e2f  # Morpho V2 vault Hyperithm USDC Apex — api.morpho.org/v0/vaults-v2
+
+# Public Morpho data in fixtures/recorded/collect.json (api.morpho.org/v0, recorded 2026-12-10):
+# market collateral tokens, market oracles, a V2 vault curator and its market adapter. No user addresses.
+0x5fa2b8e778eefc416811cd13322fac6eb36f29e0  # collateral token (Pendle PT) — /blue/markets
+0xba96292ee7673e3b546cc90db6d97111cd9a314f  # collateral token (Pendle PT) — /blue/markets
+0xbeef0c075da5d01112ae5cf34d257074fb5ddb2f  # collateral token (steakEURCV) — /blue/markets
+0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee  # collateral token (weETH) — /blue/markets
+0xecfafdc7741323a945a163ed068b5a3c43483957  # collateral token (Pendle PT) — /blue/markets
+0x034f45accb8949e55366bec6d4023d1c1e372dad  # market oracle — /blue/markets
+0x0f948cba8231db7898ef36a4212581ad7b1b4580  # market oracle — /blue/markets
+0x217d6ddcdb95112c51657f6270e8c079cfdb51f0  # market oracle — /blue/markets
+0x48f7e36eb6b826b2df4b2e630b62cd25e89e40e2  # market oracle — /blue/markets
+0x500c08c14004dc62934be8923db02b47ba07e27f  # market oracle — /blue/markets
+0x9f983115741d0f7f2eae07831415057ad3de34d2  # market oracle — /blue/markets
+0xa3a7a3cefee206f9d7fe00ec3c83324ed4228411  # market oracle — /blue/markets
+0xa6d6950c9f177f1de7f7757fb33539e3ec60182a  # market oracle — /blue/markets
+0xdddd770badd886df3864029e4b377b5f6a2b6b83  # market oracle — /blue/markets
+0xe087ad7fe989cf63f8383579d160a20ee7e69f9f  # market oracle — /blue/markets
+0xf1561bc4b3d1ba49053986fb9ee88d4fe22d0cf4  # market oracle — /blue/markets
+0xf3efa46246d319381f5e7023ae83f9c23c11b0f6  # market oracle — /blue/markets
+0x75178137d3b4b9a0f771e0e149b00fb8167ba325  # Hyperithm curator role — /vaults-v2
+0x92872b97d89b54646d036e3afd2bccb84d8e3ca1  # Hyperithm market adapter — /vaults-v2/allocations
+
+# Chainlink price feeds (data.chain.link, Ethereum mainnet), read when the AaveOracle has no price (C-22, item A).
+# Each one answered description() on-chain on 2026-12-10 with the pair named here.
+0xcfe54b5cd566ab89272946f602d76ea879cab4a8  # Chainlink STETH / USD
+0x86392dc19c0b719886221c78ab11eb8cf5c52812  # Chainlink STETH / ETH
+0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419  # Chainlink ETH / USD
+
+# Registry records of C-22 (item C): Aave v3 reserve lists (bgd-labs/aave-address-book) or issuer docs, symbol() checked.
+0x4c9edd5852cd905f086c759e8383e09bff1e68b3  # USDe (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x9d39a5de30e57443bff2a8307a4256c8797a3497  # sUSDe (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x35fa164735182de50811e8e2e824cfb9b6118ac2  # eETH (Ethereum) — etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee  # weETH (Ethereum) — etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+0x04c0599ae5a44757c0af6f9ec3b93da8976c150a  # weETH (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0xa1290d69c65a6fe4df752f95823fae25cb99e5a7  # rsETH (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0xedfa23602d0ec14714057867a78d01e94176bea0  # wrsETH (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0xf1c9acdc66974dfb6decb12aa385b9cd01190e38  # osETH (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0xbf5495efe5db9ce00f80364c8b423567e58d2110  # ezETH (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x2416092f143378750bb29b79ed961ab195cceea5  # ezETH (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0xae78736cd615f374d3085123a210448e74fc6393  # rETH (Ethereum) — docs.rocketpool.net/overview/contracts-integrations
+0xbe9895146f7af43049ca1c1ae358b0541ea49704  # cbETH (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22  # cbETH (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452  # wstETH (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0x18084fba666a33d37592fa2633fd49a74dd93a88  # tBTC (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x236aa50979d5f3de3bd1eeb40e81137f22ab794b  # tBTC (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0x8236a87084f8b84306f72007f36f2618a5634494  # LBTC (Ethereum) — docs.lombard.finance/technical-documentation/smart-contracts
+0xecac9c5f704e954931349da37f60e39f515c11c1  # LBTC (Base) — docs.lombard.finance/technical-documentation/smart-contracts
+0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f  # GHO (Ethereum) — docs.gho.xyz/developer-docs/contracts-overview
+0x6bb7a212910682dcfdbd5bcbb3e28fb4e8da10ee  # GHO (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0x6c3ea9036406852006290770bedfcaba0e23a0e8  # PYUSD (Ethereum) — www.paxos.com/pyusd
+0xc5f0f7b66764f6ec8c8dff7ba683102295e16409  # FDUSD (Ethereum) — firstdigitallabs.com/fdusd
+0x83f20f44975d03b1b09e64809b757c47f942beea  # sDAI (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9  # stUSDS (Ethereum) — docs.sky.money/
+0x820c137fa70c8691f0e44dc420a5e53c168921dc  # USDS (Base) — docs.sky.money/
+0x5875eee11cf8398102fdad704c9e96607675467a  # sUSDS (Base) — docs.sky.money/
+0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b  # syrupUSDC (Ethereum) — maple.finance
+0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d  # syrupUSDT (Ethereum) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+0x660975730059246a68521a3e2fbd4740173100f5  # syrupUSDC (Base) — github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+0x1c7dbd66df93594ba08af8e72c75ba2004d92f9c  # Morpho oracle sUSDS/USDT — api.morpho.org/v0/blue/markets, read on-chain
+0x0c426d174fc88b7a25d59945ab2f7274bf7b4c79  # Morpho oracle sUSDS/USDT (DAI leg) — api.morpho.org/v0/blue/markets
+0x9c56d403d26c0ae00fa2e767e12f6b588c203b3c  # Morpho oracle stUSDS/USDT — api.morpho.org/v0/blue/markets
+0x3f32bc09d41ee699844f8296e806417d6bf61bba  # Sky Money curator — api.morpho.org/v0/curators
+0x9fb7b4477576fe5b32be4c1843afb1e55f251b33  # Fluid fUSDC (Ethereum) — docs.fluid.instadapp.io
+0x5c20b550819128074fd538edf79791733ccedd18  # Fluid fUSDT (Ethereum) — docs.fluid.instadapp.io
+0x90551c1795392094fe6d29b758eccd233cfaa260  # Fluid fWETH (Ethereum) — docs.fluid.instadapp.io
+0x2411802d8bea09be0af8fd8d08314a63e706b29c  # Fluid fwstETH (Ethereum) — docs.fluid.instadapp.io
+0x6a29a46e21c730dca1d8b23d637c101cec605c5b  # Fluid fGHO (Ethereum) — docs.fluid.instadapp.io
+0xf42f5795d9ac7e9d757db633d693cd548cfd9169  # Fluid fUSDC (Base) — docs.fluid.instadapp.io
+0x9272d6153133175175bc276512b2336be3931ce9  # Fluid fWETH (Base) — docs.fluid.instadapp.io
+0x00000000000000000000000000000000000000c1  # synthetic curator address used in adapter tests
+
+# Stream xUSD incident replay (A9, docs/phase2-spec.md §6.2; dataset fixtures/incidents/stream-xusd-2025-11).
+# Public protocol contracts; sources and check dates as recorded in the spec.
+0xd63070114470f685b75b74d60eec7c1113d33a3d  # Morpho vault "Usual Boosted USDC" (MEV Capital, MetaMorpho v1.0) — api.morpho.org/v0/vaults-v1/1:<addr>, checked 2026-12-12
+0x38afc3aa2c76b4ca1f8e1daba68e998e1f4782db  # Safe, owner of Usual Boosted USDC — same Morpho REST answer (owner)
+0xa60643c90a542a95026c0f1dbdb0615ff42019cf  # Morpho vault "MEV Capital USDC" on Arbitrum (MetaMorpho v1.1) — api.morpho.org/v0/vaults-v1/42161:<addr>
+0x5c5b196abe0d54485975d1ec29617d42d9198326  # sdeUSD (Elixir staked deUSD) — coins.llama.fi/chart/ethereum:<addr>
+0xe2fc85bfb48c4cf147921fbe110cf92ef9f26f94  # xUSD (Stream Finance) — coins.llama.fi/chart/ethereum:<addr>
+0x6eaf19b2fc24552925db245f9ff613157a7dbb4c  # xUSD (Stream Finance) on Arbitrum — coins.llama.fi/chart/arbitrum:<addr>
+0xdc0e6a4372b899b47afcb7e15f4829a94abcede9  # xUSD/USD price feed on Arbitrum (oracle of the xUSD/USDC Morpho market) — eth_call latestAnswer via arbitrum.drpc.org, 2026-12-12
+0x23f5e9c35820f4bab695ac1f19c203cc3f8e1e11  # sky.money USDT Savings (Morpho V2 vault) — api.morpho.org/v0/vaults-v2 (name, chain 1)
+||||||| 406f3b6
+
+# Stream xUSD replay dataset: contracts read by scripts/incidents/record.ts (archive eth_call of Morpho Blue
+# idToMarketParams and MetaMorpho getters, recorded in fixtures/incidents/stream-xusd-2025-11/recorded.json).
+0x00000002f10a971b0ef322f687d045293b46729b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002f613b91ee5abdf63df948b93bb6c626c  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002f658b9b2420e58e585032a37b87d689c  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002f8613773fdcb470b3217ca963e4bfd56  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fa424cb43b33519de4b405e5b255f037  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002faa65948edef5fce94832f85a38ef1b2  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fad54e26b2e1b6a9f3a31c5d9f5b0447  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fb1dc6946ebf80db47a0c21c9731582b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fb6d269b11c117c939dfc37a05b254d9  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fbfacf66c5b2344c9940d39022d213fc  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fc8470eb5537501c35b1b88c0f284df3  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fc911e417a8eb82b0ac00e308c0d5cfe  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fd34c8947d0dcac8187dfc3f9bd27786  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fda41bc42e82eb489993f666e7b660f9  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fdd6b8590b05de68f2cd82710917a441  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fdd75d56b5db0032f150954b302cb306  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fdd87a491657f6e0d76d01168d8e699f  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fe9f23f90fbdacb4e73050c01d731a7f  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fead6fec9e4e61fb0d83284fd6134443  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002fec166ae064e9a8b3e903f028d81599b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000002ff52a718f0c41b7841c089dbd6148131  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003008b767c8b2318816691a9154949ed09  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003017700adb54a66d0c7f8b5dc590db165  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000301ad1aa52b2e6ab191bb446a6b1524ee  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003026029a36da0f49dfdd1db833079a46b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000304e535f02e58f6933474b9e26ce2b244  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003052f357db5028b554080c59ba89d74ae  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003055795989b3fe50eab2e7d5ef9f3271b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000306560ed5654054833c11b53d0394e28c  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000307f44caa3d464141e630c90da4fd4b7b  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003083f3fbe2b809e26158310c49b135431  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030848ee193ce961fd35458a999278fbc1  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030882d7442c4bee26a28a4bdcc8b13dc1  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000308baa5395e50a1307e44cd04b925a06e  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000308cae534238a826b42c4d84095daae33  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000309716c7230fdce742fe124f5e5343f67  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030a648ad67ddb0a0300d050cde120bb4d  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030aaf9a60fe7e2bc590b1b753799a404f  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030b5be5dffda20763cc58e6dc55f3a029  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030b7bc71d7689188cb8a0c505ed87d6a4  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030bc7e46cf1072735021f6c8cc12e9661  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030bd48b5761ba8e2bf7e79fe3f1efa509  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030d93d50d4d1a3063b5a7dc35de85af45  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000030e808a3bf664af9d40468efdbaa7a0c6  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000311476894ba61ee56227ce93f70658647  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003117cbffc238b40544d6ed091d7d6b340  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000312256ce3d744d6eac1528e3880c301b3  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000312664c9f9dd44942d4e843cee97fc207  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000312e5454014d97aa28ee7c9c1d81f3707  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000313027a3f4abd46d08af7684575912f6a  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000313b6c7c55861151041e452b30c911706  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003147eae35c81ac5938166f579fc59220c  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003162f0bba878aad7b6c440475224cc730  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000316821d0767dbd02aadfccf015d55f0eb  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000316d2344cff489365d5d6e04143978971  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000031ac2e13ff882bae03c8ed66692628ce9  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000031cc5928e885d44d81acc169da85332af  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000031ce4f368666a9e5ebeae1e52098a0aec  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000031d5b40a91ea51fd79e23112bd5c0aef5  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x000000031f490383ed5d1be1afddb81c2f0a8352  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000321073969b9ecb2cdb585114237deb3fd  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00000003214bf86f0dcdd59d029f083a87ae2039  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000325bf81aa3952889aa5eb0097ac4a5367  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000000327708a65eb629005b5d0aa52f1247810  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000010000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000060000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000067364655553440000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00001150542d555344652d32374e4f5632303235  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00001150542d6d4d45562d33304f435432303235  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000120000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00001250542d616c5553442d32334f4354323032  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000200000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000400000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0000600000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0001000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00044554482b0000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x00044f4554480000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0005736955534400000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0005737255534400000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0006000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0006667853415645000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0006737463555344000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0006757055534443000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0006777374455448000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0009737972757055534443000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0012000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x001250542d72655553442d313844454332303235  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x001250542d73555344452d32374e4f5632303235  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x001550542d41494461555344542d33304f435432  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0020000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0040000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0060000000000000000000000000000000000000  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x030b69280892c888670edcdcd8b69fd8026a0bf3  # collateral token of Morpho market 0xbf6687cb… (chain 1)
+0x0bec5a0f7bea1d14efc2663054d6d1e2b764b630  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x0cb1928eca8783f05a07d9ae2afb33f38bfbeb78  # market oracle of Morpho market 0xef2c308b… (chain 1)
+0x0df910a47452b995f545d66eb135f38d0fbb142e  # market oracle of Morpho market 0x8a71a66a… (chain 1)
+0x16931dcc888754ae780b153598376a6474de4440  # market oracle of Morpho market 0x43e925e5… (chain 1)
+0x19018450a02bc5c1994ead517498311f64b2626a  # market oracle of Morpho market 0xe1b65304… (chain 1)
+0x19ebd191f7a24ece672ba13a302212b5ef7f35cb  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x238a700ed6165261cf8b2e544ba797bc11e466ba  # collateral token of Morpho market 0xef2c308b… (chain 1)
+0x28b04b36423455b2186af28171a240d35b6579f4  # market oracle of Morpho market 0xe57ae1be… (chain 1)
+0x4737d9b4592b40d51e110b94c9c043c6654067ae  # collateral token of Morpho market 0x8b1bc4d6… (chain 1)
+0x4956b52ae2ff65d74ca2d61207523288e4528f96  # collateral token of Morpho market 0xe1b65304… (chain 1)
+0x50356c32c984bf921a0efb1f4264ac328e429c2c  # market oracle of Morpho market 0x8b1bc4d6… (chain 1)
+0x5086bf358635b81d8c47c66d1c8b9e567db70c72  # collateral token of Morpho market 0x4565ac05… (chain 1)
+0x545a490f9ab534adf409a2e682bc4098f49952e3  # collateral token of Morpho market 0x802ec6e8… (chain 1)
+0x61da65f0534c6a4f4c9757f2979a923c08d6d2aa  # collateral token of Morpho market 0xd3146eb2… (chain 1)
+0x62c6e813b9589c3631ba0cdb013acdb8544038b7  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x639c6f403822e1bda434beb2034beb54f725ba0c  # market oracle of Morpho market 0x05702edf… (chain 1)
+0x65f9f6d537c2d628d1c2663896436817440edb72  # market oracle of Morpho market 0x0f956344… (chain 1)
+0x6645aa5a6f4ff29b30d53a483a02acc2cb85b241  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x6c247b1f6182318877311737bac0844baa518f5e  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x738d1115b90efa71ae468f1287fc864775e23a31  # collateral token of Morpho market 0xbfed072f… (chain 1)
+0x7743e50f534a7f9f1791dde7dcd89f7783eefc39  # collateral token of Morpho market 0x43e925e5… (chain 1)
+0x7e3af96b9954baf8cf891547df0db666fd9bc5c6  # market oracle of Morpho market 0xd2db5df9… (chain 1)
+0x80032f4cb6e3573b9ed61e888af658e48fb790cc  # market oracle of Morpho market 0x729badf2… (chain 1)
+0x80e1048ede66ec4c364b4f22c8768fc657ff6a42  # collateral token of Morpho market 0xa0c64997… (chain 1)
+0x83fb5ff55eaa528f0c0f95c3f270b85e5d094756  # market oracle of Morpho market 0xdb8938f9… (chain 1)
+0x856c4efb76c1d1ae02e20ceb03a2a6a08b0b8dc3  # collateral token of Morpho market 0xb8fef900… (chain 1)
+0x870ac11d48b15db9a138cf899d20f13f79ba00bc  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x873cd44b860dedfe139f93e12a4acca0926ffb87  # market oracle of Morpho market 0x85c7f437… (chain 1)
+0x87a45c3a7a5f10d5a02531ef26c3bc2bc2011083  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0x88887be419578051ff9f4eb6c858a951921d8888  # collateral token of Morpho market 0xeb17955e… (chain 1)
+0x8e3386b2f6084eb1b0988070c3d826995bd175c0  # market oracle of Morpho market 0xeb17955e… (chain 1)
+0x91c96e6a720cfc294beb22d059bb6255654d7411  # market oracle of Morpho market 0xbf6687cb… (chain 1)
+0x968547d91681c8c9e135710fc94bc6c35e26607e  # collateral token of Morpho market 0xd2db5df9… (chain 1)
+0x9b5528528656dbc094765e2abb79f293c21191b9  # collateral token of Morpho market 0x95c28d44… (chain 1)
+0xa66a4f03fd8031973f8c7718904ce32385f54e70  # market oracle of Morpho market 0x4565ac05… (chain 1)
+0xaa6ee47aebaef8d0e159b6d0962acd82df335b0f  # collateral token of Morpho market 0xe57ae1be… (chain 1)
+0xadcf2842253e6880da41a35172e31eadd2e80545  # market oracle of Morpho market 0xf5de1cd8… (chain 1)
+0xaf88d065e77c8cc2239327c5edb3a432268e5831  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0xb10da2f9147f9cf2b8826877cd0c95c18a0f42dc  # collateral token of Morpho market 0x8a71a66a… (chain 1)
+0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0xcb95d32b87d2eceb196af2152147de371af3c7c9  # collateral token of Morpho market 0xf5de1cd8… (chain 1)
+0xd2cc46b9b2d761502ef933320ecf0268ec0dfa6d  # market oracle of Morpho market 0xbbf7ce1b… (chain 1)
+0xd53a8b8da10ad5597f25296d33c969e40906fb21  # Morpho Blue / IRM / market contract seen in recorded eth_call (idToMarketParams, MORPHO())
+0xdabd6bb1c67a911c077c4e63b1c9cf1c0b11f1c0  # market oracle of Morpho market 0x95c28d44… (chain 1)
+0xdbdc1ef57537e34680b898e1febd3d68c7389bcb  # collateral token of Morpho market 0xbbf7ce1b… (chain 1)
+0xe1a701f28a95ecc49d671dc477f66a61ac976f47  # market oracle of Morpho market 0x802ec6e8… (chain 1)
+0xe6a934089bbee34f832060ce98848359883749b3  # collateral token of Morpho market 0x05702edf… (chain 1)
+0xe72b141df173b999ae7c1adcbf60cc9833ce56a8  # collateral token of Morpho market 0xdb8938f9… (chain 1)
+0xe8adff9117151fb5ad7313873780b87cc56eedb0  # market oracle of Morpho market 0xb8fef900… (chain 1)
+0xece23d4b46235c763b0b76ffaef654e103fec486  # market oracle of Morpho market 0xd3146eb2… (chain 1)
+0xf2c9ee3fdc5d1e360d51b4840b4096f63913df93  # market oracle of Morpho market 0xa0c64997… (chain 1)
+0xf3fb6f72f1bbd5dffc03c8c120e7692559643b6d  # market oracle of Morpho market 0xbfed072f… (chain 1)
+0x1837effc34bb5a96efda00d53560799be3a4226e  # market oracle of Morpho market 0x9e90aec7… (chain 42161)
+0x41ca7586cc1311807b4605fbb748a3b8862b42b5  # collateral token of Morpho market 0xf86f3edd… (chain 42161)
+0x528a5bac7e746c9a509a1f4f6df58a03d44279f9  # collateral token of Morpho market 0x14982da6… (chain 42161)
+0x52cc7c3b27bb61d0a83785b5344acc919f8f7124  # market oracle of Morpho market 0x77fe2f7c… (chain 42161)
+0x5a791652f3b140d357df072d355a98ab754877d1  # collateral token of Morpho market 0x30c505b1… (chain 42161)
+0x5ad6bbde9c8f78520cfbf13891eded12dc63cf53  # market oracle of Morpho market 0x06a5954e… (chain 42161)
+0x5d0c14978baadf24b3c59fa5626ff1cd2f4b9a41  # market oracle of Morpho market 0x30c505b1… (chain 42161)
+0x66cfbd79257dc5217903a36293120282548e2254  # collateral token of Morpho market 0x06a5954e… (chain 42161)
+0x8b4ca42bb3b1d789859f106222cf7dc5eed48ccb  # collateral token of Morpho market 0xf4ab212f… (chain 42161)
+0x8e66f244f05277aae16e1b5a586d742df932f157  # market oracle of Morpho market 0x551dbcdc… (chain 42161)
+0x8f30ff3d54e69d4dfd5e99a9937474faddf27009  # market oracle of Morpho market 0xf86f3edd… (chain 42161)
+0x936f210d277bf489a3211cef9ab4bc47a7b69c96  # collateral token of Morpho market 0x58df3ad9… (chain 42161)
+0x9d2ce39c0bf9baa959cb65163fbca89b91d240c5  # collateral token of Morpho market 0xc35065b8… (chain 42161)
+0xa161ccae4612425733f6528bc746bb462f894435  # market oracle of Morpho market 0xf4ab212f… (chain 42161)
+0xae6bd24bb966e07115a344d701718ae044ed1fd8  # market oracle of Morpho market 0x14982da6… (chain 42161)
+0xc3c61dc5fc21609cea20b86829c3ef50eeefb98b  # market oracle of Morpho market 0x58df3ad9… (chain 42161)
+0xc3e8216e62850ced43ff5b5b1ead85cb1b579b4f  # market oracle of Morpho market 0xa35d91ef… (chain 42161)
+0xddb46999f8891663a8f2828d25298f70416d7610  # collateral token of Morpho market 0x77fe2f7c… (chain 42161)
+0xdf03eed325b82bc1d4db8b49c30ecc9e05104b96  # collateral token of Morpho market 0xa35d91ef… (chain 42161)
+0xfb6b8346cb05dc75433516858a446da119cdc9c6  # market oracle of Morpho market 0xc35065b8… (chain 42161)
+0xfdd22ce6d1f66bc0ec89b20bf16ccb6670f55a5a  # collateral token of Morpho market 0x551dbcdc… (chain 42161)

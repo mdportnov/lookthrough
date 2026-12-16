@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "datasetId": "_example",
+  "frozenAt": "2026-12-12",
+  "phase1Commit": "8985e81",
+  "rules": [
+    {
+      "code": "unknown-backing",
+      "origin": "phase-1",
+      "originNote": "phase-1 (C-22, commit 8985e81 and earlier)",
+      "category": "coverage",
+      "definedIn": "core/graph.ts",
+      "condition": "A collateral asset has no registry record valid at t0, so its backing is unknown.",
+      "thresholds": {
+        "sev2Share": 0.01,
+        "sev3Share": 0.05,
+        "sev4Share": 0.2
+      },
+      "severity": "By share of the portfolio: 1 below 1%, 2 at 1-5%, 3 at 5-20%, 4 above 20% (C-22).",
+      "expectation": "sdeUSD (vault A) and xUSD (vault B) have no registry record at t0 and show as unknown backing. A: about 3.5% of value, severity 2. B: severity by xUSD's share of the vault, up to 15M of TVL."
+    },
+    {
+      "code": "nav-oracle-market",
+      "origin": "phase-1",
+      "originNote": "phase-1 (C-22, commit 8985e81 and earlier)",
+      "category": "risk",
+      "definedIn": "core/graph.ts",
+      "condition": "The portfolio reaches a market whose oracle prices the collateral at its NAV, per the registry at t0.",
+      "thresholds": {
+        "sev2Share": 0.01,
+        "sev3Share": 0.1
+      },
+      "severity": "1 below 1% of the portfolio, 2 at 1-10%, 3 above 10% (C-22).",
+      "expectation": "A: the sdeUSD/USDC market has a NAV oracle and the rule fires if the registry at t0 records that oracle kind. If it does not, the oracle is unknown, the rule stays silent and the gap is listed in misses."
+    },
+    {
+      "code": "fixed-oracle-market",
+      "origin": "phase-1",
+      "originNote": "phase-1 (C-22, commit 8985e81 and earlier)",
+      "category": "risk",
+      "definedIn": "core/graph.ts",
+      "condition": "The portfolio reaches a market whose oracle returns a fixed price, per the registry at t0.",
+      "thresholds": {
+        "sev2Share": 0.01,
+        "sev3Share": 0.1
+      },
+      "severity": "1 below 1% of the portfolio, 2 at 1-10%, 3 above 10% (C-22).",
+      "expectation": "B: the xUSD oracle kind has no registry record at t0, so it is unknown and the rule does not fire. This is a miss and must appear in misses."
+    },
+    {
+      "code": "low-exit",
+      "origin": "phase-1",
+      "originNote": "phase-1 (C-22, commit 8985e81 and earlier)",
+      "category": "risk",
+      "definedIn": "core/graph.ts",
+      "condition": "Less than half of the position can be withdrawn now.",
+      "thresholds": {
+        "watchShare": 0.5,
+        "highShare": 0.1,
+        "highPositionShare": 0.1
+      },
+      "severity": "2 when withdrawable now is under 50%; 3 when the position is over 10% of the portfolio and withdrawable now is under 10% (C-22).",
+      "expectation": "B: withdrawable 0 once the vault's liquidity is gone, severity 3."
+    },
+    {
+      "code": "share-price-drop",
+      "origin": "phase-1",
+      "originNote": "phase-1 (C-22, commit 8985e81 and earlier)",
+      "category": "risk",
+      "definedIn": "core/graph.ts",
+      "condition": "The vault share price is lower than in the previous frame.",
+      "thresholds": {
+        "criticalDrop": 0.001
+      },
+      "severity": "4 when the drop is over 0.1%, otherwise 2 (C-22).",
+      "expectation": "A: the frame of 2025-11-11 16:00 UTC (share price 1.124197 to 1.084140), severity 4. B: no drop, the loss is not in the share price."
+    },
+    {
+      "code": "oracle-market-divergence",
+      "origin": "phase-2",
+      "originNote": "phase-2, added with knowledge of this incident",
+      "category": "risk",
+      "definedIn": "core/replay-rules.ts",
+      "condition": "For a collateral of a market the vault allocates to, |oracle price - market price| / market price exceeds 5%, with the oracle price read on-chain (price() of the market oracle) and the market price from an independent source (CollectInputs.marketPrices). Both sources are required; with one source the rule stays silent.",
+      "thresholds": {
+        "divergence": 0.05,
+        "criticalDivergence": 0.5
+      },
+      "severity": "3 above 5%, 4 above 50%.",
+      "expectation": "B: from 2025-11-03 onwards (oracle about 1.2667, market price falling below $1)."
+    },
+    {
+      "code": "vault-lost-assets",
+      "origin": "phase-2",
+      "originNote": "phase-2, added with knowledge of this incident",
+      "category": "risk",
+      "definedIn": "core/replay-rules.ts",
+      "condition": "A MetaMorpho v1.1 vault reports lostAssets() / totalAssets() above 0.1% (VenueInput.lostAssetsUsd).",
+      "thresholds": {
+        "lostShare": 0.001
+      },
+      "severity": "4: the loss has happened and is hidden from the share price.",
+      "expectation": "B: once lostAssets becomes non-zero; on the last frame lostAssets is about equal to totalAssets."
+    }
+  ],
+  "scenario": {
+    "id": "weak-collateral-break",
+    "family": "collateral-break",
+    "origin": "phase-1",
+    "originNote": "phase-1 preset family collateral-break (C-25, commit 8985e81 and earlier)",
+    "target": "The largest weak collateral of the frame, at least 0.5% of the portfolio, collateral outside a shared pool preferred; weak means any of: no registry record at t0, a fixed oracle, a NAV oracle, a backing loop, or a synthetic asset (C-25 weak-collateral-break, core/presets.ts). Run on every frame; when no collateral qualifies the frame has no stress result.",
+    "shock": {
+      "type": "asset_price",
+      "dropPct": 0.8,
+      "oracleFollows": "auto"
+    }
+  },
+  "depositor": {
+    "walletId": "replay",
+    "address": "0x1111111111111111111111111111111111111111",
+    "depositUsd": 100000
+  },
+  "firstFlag": {
+    "minSeverity": 2,
+    "onlyListedCodes": true
+  }
+}

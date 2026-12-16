@@ -1,0 +1,70 @@
+# Oracle records (PRD §6.3). Oracles not listed here get kind `unknown` in the graph.
+
+- chainId: 1
+  address: "0x54586be62e3c3580375ae3723c145253060ca0c2"
+  kind: market
+  provider: Chainlink via AaveOracle
+  label: Aave v3 price oracle (Ethereum)
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156"
+  kind: market
+  provider: Chainlink via AaveOracle
+  label: Aave v3 price oracle (Base)
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+# Chainlink feeds the PriceBook reads when the AaveOracle has no price (C-22, item A).
+- chainId: 1
+  address: "0xcfe54b5cd566ab89272946f602d76ea879cab4a8"
+  kind: market
+  provider: Chainlink
+  label: Chainlink STETH / USD
+  source: https://data.chain.link/feeds/ethereum/mainnet/steth-usd
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x86392dc19c0b719886221c78ab11eb8cf5c52812"
+  kind: market
+  provider: Chainlink
+  label: Chainlink STETH / ETH
+  source: https://data.chain.link/feeds/ethereum/mainnet/steth-eth
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419"
+  kind: market
+  provider: Chainlink
+  label: Chainlink ETH / USD
+  source: https://data.chain.link/feeds/ethereum/mainnet/eth-usd
+  reviewedAt: "2026-12-10"
+
+# Morpho market oracles of the sky.money USDT vaults (MorphoChainlinkOracleV2). Resolved on-chain on 2026-12-10:
+# BASE_VAULT is the collateral's ERC-4626 (rate = NAV), BASE_FEED_1 / QUOTE_FEED_1 are Chainlink USD feeds
+# (description() "USDS / USD", "DAI / USD", "USDT / USD"; one quote feed answers like USDT / USD but has no description).
+# Composite: the stablecoin legs follow the market, the vault leg is the vault's own rate.
+- chainId: 1
+  address: "0x1c7dbd66df93594ba08af8e72c75ba2004d92f9c"
+  kind: composite
+  provider: Chainlink + sUSDS vault rate (MorphoChainlinkOracleV2)
+  label: "Morpho oracle sUSDS/USDT: sUSDS rate × Chainlink USDS/USD ÷ USDT/USD"
+  source: https://api.morpho.org/v0/blue/markets/1:0x26b178d49895f80ca3c39b2745efc4cd9adcddfcc73dae93e531e86977ec4d96
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x0c426d174fc88b7a25d59945ab2f7274bf7b4c79"
+  kind: composite
+  provider: Chainlink + sUSDS vault rate (MorphoChainlinkOracleV2)
+  label: "Morpho oracle sUSDS/USDT: sUSDS rate × Chainlink DAI/USD ÷ USDT/USD"
+  source: https://api.morpho.org/v0/blue/markets/1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x9c56d403d26c0ae00fa2e767e12f6b588c203b3c"
+  kind: composite
+  provider: Chainlink + stUSDS vault rate (MorphoChainlinkOracleV2)
+  label: "Morpho oracle stUSDS/USDT: stUSDS rate × Chainlink USDS/USD ÷ USDT/USD"
+  source: https://api.morpho.org/v0/blue/markets/1:0x710f02caee4555b8ff75b7d48e5b52adc48898dc0c670b977fb1ea83bf4e7d8a
+  reviewedAt: "2026-12-10"

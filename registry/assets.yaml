@@ -1,0 +1,587 @@
+# Asset records (PRD §6.3). One record per (chainId, address); addresses lowercase.
+# `backing` empty → terminal asset. Shares of one asset sum to at most 1.
+# Every record carries the URL it was confirmed from and the date of the last review.
+
+- chainId: 1
+  address: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  symbol: USDC
+  priceGroup: usd
+  name: USD Coin
+  kind: fiat-stable
+  issuer: { slug: circle, name: Circle }
+  backing: []
+  source: https://developers.circle.com/stablecoins/usdc-contract-addresses
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+  symbol: USDC
+  priceGroup: usd
+  name: USD Coin (Base)
+  kind: fiat-stable
+  issuer: { slug: circle, name: Circle }
+  backing: []
+  source: https://developers.circle.com/stablecoins/usdc-contract-addresses
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  symbol: USDT
+  priceGroup: usd
+  name: Tether USD
+  kind: fiat-stable
+  issuer: { slug: tether, name: Tether }
+  backing: []
+  source: https://tether.to/en/supported-protocols/
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+  symbol: USDS
+  priceGroup: usd
+  name: Sky Dollar
+  kind: crypto-stable
+  issuer: { slug: sky, name: Sky }
+  backing:
+    - target: { kind: opaque, slug: sky-reserves, label: "Sky reserves: RWA, PSM and crypto vaults" }
+      share: 1
+      source: https://chainlog.skyeco.com/api/mainnet/active.json
+  source: https://chainlog.skyeco.com/api/mainnet/active.json
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd"
+  symbol: sUSDS
+  name: Savings USDS
+  kind: vault-share
+  issuer: { slug: sky, name: Sky }
+  backing:
+    - target: { kind: asset, address: "0xdc035d45d973e3ec169d2276ddab16f1e407384f" }
+      share: 1
+      source: https://chainlog.skyeco.com/api/mainnet/active.json
+  source: https://chainlog.skyeco.com/api/mainnet/active.json
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x6b175474e89094c44da98b954eedeac495271d0f"
+  symbol: DAI
+  priceGroup: usd
+  name: Dai Stablecoin
+  kind: crypto-stable
+  issuer: { slug: sky, name: Sky }
+  backing:
+    - target: { kind: opaque, slug: sky-reserves, label: "Sky reserves: RWA, PSM and crypto vaults" }
+      share: 1
+      source: https://chainlog.skyeco.com/api/mainnet/active.json
+  source: https://chainlog.skyeco.com/api/mainnet/active.json
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+  symbol: stETH
+  priceGroup: eth
+  name: Lido Staked ETH
+  kind: lst
+  issuer: { slug: lido, name: Lido }
+  backing: []
+  # T7: stETH rebases; A8 reads getPooledEthByShares. https://yields.llama.fi/chart/747c1d2a-c668-4682-b9f9-296708a3dd90
+  yield: rebasing
+  llamaPoolId: 747c1d2a-c668-4682-b9f9-296708a3dd90
+  source: https://docs.lido.fi/deployed-contracts/
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+  symbol: wstETH
+  priceGroup: eth
+  name: Wrapped liquid staked Ether 2.0
+  kind: lst
+  issuer: { slug: lido, name: Lido }
+  backing:
+    - target: { kind: asset, address: "0xae7ab96520de3a18e5e111b5eaab095312d7fe84" }
+      share: 1
+      source: https://docs.lido.fi/contracts/wsteth/
+  source: https://docs.lido.fi/deployed-contracts/
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+  symbol: WETH
+  priceGroup: eth
+  name: Wrapped Ether
+  kind: wrapped
+  issuer: { slug: weth, name: WETH9 contract }
+  backing: []
+  source: https://etherscan.io/token/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x4200000000000000000000000000000000000006"
+  symbol: WETH
+  priceGroup: eth
+  name: Wrapped Ether (Base)
+  kind: wrapped
+  issuer: { slug: weth, name: WETH9 contract }
+  backing: []
+  source: https://docs.base.org/base-chain/network-information/base-contracts
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+  symbol: cbBTC
+  priceGroup: btc
+  name: Coinbase Wrapped BTC
+  kind: wrapped
+  issuer: { slug: coinbase, name: Coinbase }
+  backing:
+    - target: { kind: opaque, slug: coinbase-btc-custody, label: "BTC held in Coinbase custody" }
+      share: 1
+      source: https://www.coinbase.com/cbbtc
+  source: https://etherscan.io/token/0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+  symbol: cbBTC
+  priceGroup: btc
+  name: Coinbase Wrapped BTC (Base)
+  kind: wrapped
+  issuer: { slug: coinbase, name: Coinbase }
+  backing:
+    - target: { kind: opaque, slug: coinbase-btc-custody, label: "BTC held in Coinbase custody" }
+      share: 1
+      source: https://www.coinbase.com/cbbtc
+  source: https://basescan.org/token/0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+  symbol: WBTC
+  priceGroup: btc
+  name: Wrapped BTC
+  kind: wrapped
+  issuer: { slug: bitgo, name: BitGo }
+  backing:
+    - target: { kind: opaque, slug: wbtc-custody, label: "BTC held by the WBTC custodians" }
+      share: 1
+      source: https://wbtc.network/dashboard/audit
+  source: https://etherscan.io/token/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599
+  reviewedAt: "2026-12-10"
+
+# C-22 (item C): records confirmed against the Aave v3 reserve lists (getAllReservesTokens on chains 1 and 8453)
+# or the issuer's documentation, and by symbol() on-chain on 2026-12-10.
+
+- chainId: 1
+  address: "0x4c9edd5852cd905f086c759e8383e09bff1e68b3"
+  symbol: USDe
+  priceGroup: usd
+  name: "Ethena USDe"
+  kind: synthetic
+  issuer: { slug: ethena, name: "Ethena" }
+  backing:
+    - target:
+        {
+          kind: opaque,
+          slug: ethena-collateral,
+          label: "Ethena collateral: spot ETH, BTC and LSTs hedged with short perps, plus stablecoins",
+        }
+      share: 1
+      source: https://docs.ethena.fi/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x9d39a5de30e57443bff2a8307a4256c8797a3497"
+  symbol: sUSDe
+  name: "Ethena Staked USDe"
+  kind: vault-share
+  issuer: { slug: ethena, name: "Ethena" }
+  backing:
+    - target: { kind: asset, address: "0x4c9edd5852cd905f086c759e8383e09bff1e68b3" }
+      share: 1
+      source: https://docs.ethena.fi/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x35fa164735182de50811e8e2e824cfb9b6118ac2"
+  symbol: eETH
+  priceGroup: eth
+  name: "ether.fi eETH"
+  kind: lst
+  issuer: { slug: etherfi, name: "ether.fi" }
+  backing:
+    - target: { kind: opaque, slug: etherfi-validators, label: "ETH staked and restaked through ether.fi validators" }
+      share: 1
+      source: https://etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+  source: https://etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee"
+  symbol: weETH
+  priceGroup: eth
+  name: "ether.fi weETH"
+  kind: lst
+  issuer: { slug: etherfi, name: "ether.fi" }
+  backing:
+    - target: { kind: asset, address: "0x35fa164735182de50811e8e2e824cfb9b6118ac2" }
+      share: 1
+      source: https://etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+  source: https://etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a"
+  symbol: weETH
+  priceGroup: eth
+  name: "ether.fi weETH (Base)"
+  kind: lst
+  issuer: { slug: etherfi, name: "ether.fi" }
+  backing:
+    - target: { kind: opaque, slug: etherfi-validators, label: "ETH staked and restaked through ether.fi validators" }
+      share: 1
+      source: https://etherfi.gitbook.io/etherfi/contracts-and-integrations/deployed-contracts
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7"
+  symbol: rsETH
+  priceGroup: eth
+  name: "Kelp rsETH"
+  kind: lst
+  issuer: { slug: kelp, name: "Kelp DAO" }
+  backing:
+    - target: { kind: opaque, slug: kelp-restaked, label: "ETH and LSTs restaked through Kelp (EigenLayer)" }
+      share: 1
+      source: https://kelpdao.xyz
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0xedfa23602d0ec14714057867a78d01e94176bea0"
+  symbol: wrsETH
+  priceGroup: eth
+  name: "Kelp wrsETH (Base)"
+  kind: lst
+  issuer: { slug: kelp, name: "Kelp DAO" }
+  backing:
+    - target: { kind: opaque, slug: kelp-restaked, label: "ETH and LSTs restaked through Kelp (EigenLayer)" }
+      share: 1
+      source: https://kelpdao.xyz
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38"
+  symbol: osETH
+  priceGroup: eth
+  name: "StakeWise osETH"
+  kind: lst
+  issuer: { slug: stakewise, name: "StakeWise" }
+  backing:
+    - target:
+        {
+          kind: opaque,
+          slug: stakewise-vaults,
+          label: "ETH staked in StakeWise vaults (overcollateralized osETH minting)",
+        }
+      share: 1
+      source: https://docs.stakewise.io/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xbf5495efe5db9ce00f80364c8b423567e58d2110"
+  symbol: ezETH
+  priceGroup: eth
+  name: "Renzo ezETH"
+  kind: lst
+  issuer: { slug: renzo, name: "Renzo" }
+  backing:
+    - target: { kind: opaque, slug: renzo-restaked, label: "ETH restaked through Renzo (EigenLayer)" }
+      share: 1
+      source: https://docs.renzoprotocol.com/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x2416092f143378750bb29b79ed961ab195cceea5"
+  symbol: ezETH
+  priceGroup: eth
+  name: "Renzo ezETH (Base)"
+  kind: lst
+  issuer: { slug: renzo, name: "Renzo" }
+  backing:
+    - target: { kind: opaque, slug: renzo-restaked, label: "ETH restaked through Renzo (EigenLayer)" }
+      share: 1
+      source: https://docs.renzoprotocol.com/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xae78736cd615f374d3085123a210448e74fc6393"
+  symbol: rETH
+  priceGroup: eth
+  name: "Rocket Pool rETH"
+  kind: lst
+  issuer: { slug: rocket-pool, name: "Rocket Pool" }
+  backing:
+    - target: { kind: opaque, slug: rocketpool-validators, label: "ETH staked through Rocket Pool node operators" }
+      share: 1
+      source: https://docs.rocketpool.net/overview/contracts-integrations
+  source: https://docs.rocketpool.net/overview/contracts-integrations
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xbe9895146f7af43049ca1c1ae358b0541ea49704"
+  symbol: cbETH
+  priceGroup: eth
+  name: "Coinbase cbETH"
+  kind: lst
+  issuer: { slug: coinbase, name: "Coinbase" }
+  backing:
+    - target: { kind: opaque, slug: coinbase-eth-staking, label: "ETH staked by Coinbase" }
+      share: 1
+      source: https://www.coinbase.com/cbeth
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22"
+  symbol: cbETH
+  priceGroup: eth
+  name: "Coinbase cbETH (Base)"
+  kind: lst
+  issuer: { slug: coinbase, name: "Coinbase" }
+  backing:
+    - target: { kind: opaque, slug: coinbase-eth-staking, label: "ETH staked by Coinbase" }
+      share: 1
+      source: https://www.coinbase.com/cbeth
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452"
+  symbol: wstETH
+  priceGroup: eth
+  name: "Lido wstETH (Base)"
+  kind: lst
+  issuer: { slug: lido, name: "Lido" }
+  backing:
+    - target: { kind: opaque, slug: lido-staked-eth, label: "ETH staked through Lido (bridged wstETH)" }
+      share: 1
+      source: https://docs.lido.fi/deployed-contracts/
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x18084fba666a33d37592fa2633fd49a74dd93a88"
+  symbol: tBTC
+  priceGroup: btc
+  name: "Threshold tBTC"
+  kind: wrapped
+  issuer: { slug: threshold, name: "Threshold Network" }
+  backing:
+    - target: { kind: opaque, slug: tbtc-signers, label: "BTC held by the tBTC threshold signer groups" }
+      share: 1
+      source: https://threshold.network
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x236aa50979d5f3de3bd1eeb40e81137f22ab794b"
+  symbol: tBTC
+  priceGroup: btc
+  name: "Threshold tBTC (Base)"
+  kind: wrapped
+  issuer: { slug: threshold, name: "Threshold Network" }
+  backing:
+    - target: { kind: opaque, slug: tbtc-signers, label: "BTC held by the tBTC threshold signer groups" }
+      share: 1
+      source: https://threshold.network
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x8236a87084f8b84306f72007f36f2618a5634494"
+  symbol: LBTC
+  priceGroup: btc
+  name: "Lombard LBTC"
+  kind: wrapped
+  issuer: { slug: lombard, name: "Lombard" }
+  backing:
+    - target:
+        { kind: opaque, slug: lombard-btc, label: "BTC staked via Babylon, held by the Lombard security consortium" }
+      share: 1
+      source: https://docs.lombard.finance/technical-documentation/smart-contracts
+  source: https://docs.lombard.finance/technical-documentation/smart-contracts
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0xecac9c5f704e954931349da37f60e39f515c11c1"
+  symbol: LBTC
+  priceGroup: btc
+  name: "Lombard LBTC (Base)"
+  kind: wrapped
+  issuer: { slug: lombard, name: "Lombard" }
+  backing:
+    - target:
+        { kind: opaque, slug: lombard-btc, label: "BTC staked via Babylon, held by the Lombard security consortium" }
+      share: 1
+      source: https://docs.lombard.finance/technical-documentation/smart-contracts
+  source: https://docs.lombard.finance/technical-documentation/smart-contracts
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f"
+  symbol: GHO
+  priceGroup: usd
+  name: "Aave GHO"
+  kind: crypto-stable
+  issuer: { slug: aave, name: "Aave DAO" }
+  backing:
+    - target:
+        {
+          kind: opaque,
+          slug: gho-facilitators,
+          label: "GHO minted by Aave facilitators against overcollateralized loans",
+        }
+      share: 1
+      source: https://docs.gho.xyz/developer-docs/contracts-overview
+  source: https://docs.gho.xyz/developer-docs/contracts-overview
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x6bb7a212910682dcfdbd5bcbb3e28fb4e8da10ee"
+  symbol: GHO
+  priceGroup: usd
+  name: "Aave GHO (Base)"
+  kind: crypto-stable
+  issuer: { slug: aave, name: "Aave DAO" }
+  backing:
+    - target:
+        {
+          kind: opaque,
+          slug: gho-facilitators,
+          label: "GHO minted by Aave facilitators against overcollateralized loans",
+        }
+      share: 1
+      source: https://docs.gho.xyz/developer-docs/contracts-overview
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+  symbol: PYUSD
+  priceGroup: usd
+  name: "PayPal USD"
+  kind: fiat-stable
+  issuer: { slug: paxos, name: "Paxos" }
+  backing: []
+  source: https://www.paxos.com/pyusd
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409"
+  symbol: FDUSD
+  priceGroup: usd
+  name: "First Digital USD"
+  kind: fiat-stable
+  issuer: { slug: first-digital, name: "First Digital" }
+  backing: []
+  source: https://firstdigitallabs.com/fdusd
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x83f20f44975d03b1b09e64809b757c47f942beea"
+  symbol: sDAI
+  name: "Savings Dai"
+  kind: vault-share
+  issuer: { slug: sky, name: "Sky" }
+  backing:
+    - target: { kind: asset, address: "0x6b175474e89094c44da98b954eedeac495271d0f" }
+      share: 1
+      source: https://chainlog.skyeco.com/api/mainnet/active.json
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9"
+  symbol: stUSDS
+  name: "Sky Staked USDS"
+  kind: vault-share
+  issuer: { slug: sky, name: "Sky" }
+  backing:
+    - target: { kind: opaque, slug: sky-stusds-loans, label: "USDS lent to SKY stakers through the Sky staking engine" }
+      share: 1
+      source: https://docs.sky.money/
+  source: https://docs.sky.money/
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x820c137fa70c8691f0e44dc420a5e53c168921dc"
+  symbol: USDS
+  priceGroup: usd
+  name: "Sky Dollar (Base)"
+  kind: crypto-stable
+  issuer: { slug: sky, name: "Sky" }
+  backing:
+    - target: { kind: opaque, slug: sky-reserves, label: "Sky reserves: RWA, PSM and crypto vaults" }
+      share: 1
+      source: https://docs.sky.money/
+  source: https://docs.sky.money/
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x5875eee11cf8398102fdad704c9e96607675467a"
+  symbol: sUSDS
+  name: "Savings USDS (Base)"
+  kind: vault-share
+  issuer: { slug: sky, name: "Sky" }
+  backing:
+    - target: { kind: opaque, slug: sky-reserves, label: "Sky reserves: RWA, PSM and crypto vaults" }
+      share: 1
+      source: https://docs.sky.money/
+  source: https://docs.sky.money/
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"
+  symbol: syrupUSDC
+  name: "Maple Syrup USDC"
+  kind: vault-share
+  issuer: { slug: maple, name: "Maple" }
+  backing:
+    - target: { kind: opaque, slug: maple-loans, label: "Overcollateralized loans to institutional borrowers (Maple)" }
+      share: 1
+      source: https://maple.finance
+  source: https://maple.finance
+  reviewedAt: "2026-12-10"
+
+- chainId: 1
+  address: "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d"
+  symbol: syrupUSDT
+  name: "Maple Syrup USDT"
+  kind: vault-share
+  issuer: { slug: maple, name: "Maple" }
+  backing:
+    - target: { kind: opaque, slug: maple-loans, label: "Overcollateralized loans to institutional borrowers (Maple)" }
+      share: 1
+      source: https://maple.finance
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Ethereum.sol
+  reviewedAt: "2026-12-10"
+
+- chainId: 8453
+  address: "0x660975730059246a68521a3e2fbd4740173100f5"
+  symbol: syrupUSDC
+  name: "Maple Syrup USDC (Base)"
+  kind: vault-share
+  issuer: { slug: maple, name: "Maple" }
+  backing:
+    - target: { kind: opaque, slug: maple-loans, label: "Overcollateralized loans to institutional borrowers (Maple)" }
+      share: 1
+      source: https://maple.finance
+  source: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Base.sol
+  reviewedAt: "2026-12-10"

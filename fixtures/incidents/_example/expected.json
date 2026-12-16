@@ -1,0 +1,40 @@
+{
+  "datasetId": "_example",
+  "rulesCommit": "0000000",
+  "frames": 3,
+  "resultSha256": "9c8784f5cd6ef74c3516c0538d2e7f959d3b6a08eb2049d88fae1a1cf58e3a66",
+  "firstFlags": [
+    {
+      "code": "fixed-oracle-market",
+      "origin": "phase-1",
+      "t": "2026-11-28T12:00:00Z",
+      "severity": 3,
+      "vault": "1:0x2222222222222222222222222222222222222222"
+    }
+  ],
+  "outcome": [
+    {
+      "vault": "1:0x2222222222222222222222222222222222222222",
+      "t": "2026-11-30T12:00:00Z",
+      "lossShare": {
+        "v": 0.033203125,
+        "low": 0.033203125,
+        "high": 0.033203125
+      },
+      "source": "pos:hightide-usdc.sharePrice"
+    }
+  ],
+  "leadTime": [
+    {
+      "vault": "1:0x2222222222222222222222222222222222222222",
+      "phase1Hours": 48,
+      "allHours": 48
+    }
+  ],
+  "misses": [
+    {
+      "text": "Synthetic example: the fictional Hightide vault loses 3.3% of its share price.",
+      "why": "This dataset only exercises the Replay page; it is not a real incident."
+    }
+  ]
+}

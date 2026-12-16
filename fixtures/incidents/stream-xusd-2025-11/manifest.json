@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "stream-xusd-2025-11",
+  "title": "Stream xUSD, November 2025",
+  "chains": [
+    1,
+    42161
+  ],
+  "vaults": [
+    {
+      "key": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "chainId": 1,
+      "address": "0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "label": "Usual Boosted USDC",
+      "version": "MetaMorpho v1.0",
+      "case": "The loss is visible in the share price: -3.56% in one hour on 2025-11-11 after the sdeUSD/USDC market was force-removed."
+    },
+    {
+      "key": "42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+      "chainId": 42161,
+      "address": "0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+      "label": "MEV Capital USDC",
+      "version": "MetaMorpho v1.1",
+      "case": "The loss is hidden from the share price: lostAssets() is about equal to all assets and nothing can be withdrawn."
+    }
+  ],
+  "window": {
+    "from": "2025-10-27T00:00:00Z",
+    "to": "2025-11-15T00:00:00Z"
+  },
+  "cadenceHours": 4,
+  "dense": [
+    {
+      "vault": "1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "from": "2025-11-11T12:00:00Z",
+      "to": "2025-11-11T18:00:00Z",
+      "cadenceHours": 1
+    }
+  ],
+  "sources": [
+    {
+      "id": "morpho-graphql",
+      "kind": "graphql",
+      "url": "https://api.morpho.org/graphql",
+      "note": "Hourly share price and allocations; the API is removed on 2027-01-31, so it must be recorded before then."
+    },
+    {
+      "id": "morpho-rest",
+      "kind": "rest",
+      "url": "https://api.morpho.org/v0/vaults-v1/1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+      "note": "Vault metadata (name, owner, version)."
+    },
+    {
+      "id": "defillama-coins",
+      "kind": "prices",
+      "url": "https://coins.llama.fi/chart/ethereum:0xe2fc85bfb48c4cf147921fbe110cf92ef9f26f94",
+      "note": "Market price of xUSD (and sdeUSD, xUSD on Arbitrum) and block-by-time lookups."
+    },
+    {
+      "id": "archive-rpc",
+      "kind": "rpc",
+      "url": "https://eth.drpc.org",
+      "note": "Archive eth_call at frame blocks; read from LOOKTHROUGH_ARCHIVE_RPC_<chainId>, never stored. Recorded with eth.drpc.org (Ethereum) and arb-pokt.nodies.app (Arbitrum, historical blocks verified 2026-12-13)."
+    },
+    {
+      "id": "archive-rpc-arbitrum",
+      "kind": "rpc",
+      "url": "https://arb-pokt.nodies.app",
+      "note": "Arbitrum archive eth_call used for vault B; arbitrum.drpc.org refuses state of Nov 2025."
+    }
+  ],
+  "rulesCommit": "43607a0a6387",
+  "recordedAt": "2026-12-13T07:50:28Z",
+  "licence": "CC-BY-4.0"
+}

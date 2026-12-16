@@ -1,0 +1,22 @@
+{
+  "snapshotId": "demo",
+  "scenario": {
+    "snapshotId": "demo",
+    "shocks": [
+      {
+        "type": "asset_price",
+        "assetId": "asset:1:0x3333333333333333333333333333333333333333",
+        "dropPct": 0.8,
+        "oracleFollows": "auto"
+      }
+    ]
+  },
+  "positionIds": [
+    "hightide-usdc"
+  ],
+  "months": [
+    3,
+    6,
+    12
+  ]
+}

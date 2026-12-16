@@ -1,0 +1,111 @@
+[
+  {
+    "id": "yusd-collapse",
+    "title": "yUSD-demo collapses 80%",
+    "description": "The collateral of a Hightide market loses 80% while its fixed oracle keeps pricing it at $1. No liquidations happen; bad debt lands on the USDC vault's depositors.",
+    "family": "collateral-break",
+    "rationale": "yUSD-demo backs 8% of your portfolio, is priced by a fixed oracle and sits in a backing loop.",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "asset_price",
+          "assetId": "asset:1:0x3333333333333333333333333333333333333333",
+          "dropPct": 0.8,
+          "oracleFollows": "auto"
+        }
+      ]
+    }
+  },
+  {
+    "id": "usdc-depeg-10",
+    "title": "USDC depegs to $0.90",
+    "description": "USDC on Ethereum and on Base recovers 90 cents on the dollar. Every USDC-denominated position is revalued directly; backing pass-through reaches rUSD-demo and yUSD-demo.",
+    "family": "stable-depeg",
+    "rationale": "78% of your portfolio is deposited in USDC (Ethereum and Base).",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "asset_default",
+          "assetId": "asset:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "recovery": 0.9
+        },
+        {
+          "type": "asset_default",
+          "assetId": "asset:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "recovery": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "eth-crash-40",
+    "title": "wstETH falls 40%",
+    "description": "A live oracle follows the price, liquidations run at 90% efficiency. Shows liquidation bad debt and what is not modelled for the shared Aave pool.",
+    "family": "collateral-drop",
+    "rationale": "33% of your portfolio is lent against wstETH, and 7% is held as wstETH.",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "asset_price",
+          "assetId": "asset:1:0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+          "dropPct": 0.4,
+          "oracleFollows": "auto"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hightide-exploit",
+    "title": "Hightide vault is drained",
+    "description": "The fictional Hightide USDC vault loses everything.",
+    "family": "venue-failure",
+    "rationale": "Hightide holds 20% of your portfolio.",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "venue_failure",
+          "nodeId": "venue:1:0x2222222222222222222222222222222222222222",
+          "lossPct": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "cbbtc-drop-20",
+    "title": "cbBTC-demo falls 20%",
+    "description": "cbBTC-demo loses 20% and live oracles follow. At the average loan-to-value no market goes underwater; if every borrower sits at the liquidation threshold, the Steakhouse cbBTC market can take bad debt.",
+    "family": "collateral-drop",
+    "rationale": "Part of your Steakhouse and Aave deposits is lent against cbBTC-demo.",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "asset_price",
+          "assetId": "asset:1:0x5555555555555555555555555555555555555555",
+          "dropPct": 0.2,
+          "oracleFollows": "auto"
+        }
+      ]
+    }
+  },
+  {
+    "id": "aave-oracle-freeze",
+    "title": "Aave price oracle fails",
+    "description": "The demo Aave v3 price oracle stops reporting correct prices. Lookthrough does not model a failure inside a shared pool, so it shows how much of your portfolio is exposed instead of a loss.",
+    "family": "oracle-failure",
+    "rationale": "Your Aave v3 USDC deposit depends on one shared price oracle.",
+    "request": {
+      "snapshotId": "demo",
+      "shocks": [
+        {
+          "type": "oracle_failure",
+          "oracleId": "oracle:1:0x6666666666666666666666666666666666666666"
+        }
+      ]
+    }
+  }
+]

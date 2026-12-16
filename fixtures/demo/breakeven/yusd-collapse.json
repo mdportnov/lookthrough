@@ -1,0 +1,49 @@
+{
+  "snapshotId": "demo",
+  "rows": [
+    {
+      "positionId": "hightide-usdc",
+      "apyUsed": {
+        "v": 0.071,
+        "basis": "realized30d"
+      },
+      "apyRef": 0.045,
+      "premium": 0.026,
+      "lgd": {
+        "v": 0.2768,
+        "low": 0.2768,
+        "high": 0.4
+      },
+      "monthsOfYield": {
+        "v": 46.7830985915,
+        "low": 46.7830985915,
+        "high": 67.6056338028
+      },
+      "breakEvenYears": {
+        "v": 10.6461538462,
+        "high": 15.3846153846
+      },
+      "thresholds": [
+        {
+          "months": 3,
+          "v": 0.1773,
+          "high": 0.0851,
+          "reason": null
+        },
+        {
+          "months": 6,
+          "v": 0.22,
+          "high": 0.0851,
+          "reason": null
+        },
+        {
+          "months": 12,
+          "v": 0.3053,
+          "high": 0.0851,
+          "reason": null
+        }
+      ],
+      "reason": null
+    }
+  ]
+}

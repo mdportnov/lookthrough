@@ -1,0 +1,26 @@
+{
+  "name": "lookthrough",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "test": "pnpm replay:check stream-xusd-2025-11 && pnpm -r test",
+    "fixtures:check": "node scripts/fixtures-check.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "dev": "pnpm --parallel --filter @lookthrough/server --filter @lookthrough/web dev",
+    "build": "pnpm -r build",
+    "replay:check": "node scripts/incidents/replay-check.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

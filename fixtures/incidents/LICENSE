@@ -1,0 +1,16 @@
+Incident replay datasets (fixtures/incidents/**)
+
+Copyright 2026 the Lookthrough contributors.
+
+The datasets in this directory (manifests, rules, registries, events, recorded responses, frames and expected
+results) are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt them for any purpose, including commercially, provided you give appropriate
+credit, provide a link to the licence, and indicate if changes were made.
+
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "Lookthrough incident replay datasets, CC BY 4.0". Recorded responses are public on-chain data and
+public API answers; each dataset's manifest.json lists its sources. The code in this repository stays under the
+Apache License 2.0 (see the root LICENSE).

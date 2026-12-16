@@ -1,0 +1,238 @@
+{
+  "snapshotId": "demo",
+  "shocks": [
+    {
+      "type": "asset_price",
+      "assetId": "asset:1:0x3333333333333333333333333333333333333333",
+      "dropPct": 0.8,
+      "oracleFollows": "auto"
+    }
+  ],
+  "assumptions": {
+    "liquidationEfficiency": 0.9,
+    "ltvProfile": "market-average"
+  },
+  "totalLossUsd": {
+    "v": 5536,
+    "low": 5536,
+    "high": 8000
+  },
+  "totalLossShare": {
+    "v": 0.05536,
+    "low": 0.05536,
+    "high": 0.08
+  },
+  "positions": [
+    {
+      "positionId": "aave-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "steakhouse-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "hightide-usdc",
+      "lossUsd": {
+        "v": 5536,
+        "low": 5536,
+        "high": 8000
+      },
+      "lossShare": {
+        "v": 0.2768,
+        "low": 0.2768,
+        "high": 0.4
+      },
+      "rules": [
+        "shock_origin",
+        "market_bad_debt",
+        "vault_socialization",
+        "position_loss"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:1:0x3333333333333333333333333333333333333333"
+        },
+        {
+          "rule": "market_bad_debt",
+          "nodeId": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+        },
+        {
+          "rule": "vault_socialization",
+          "nodeId": "venue:1:0x2222222222222222222222222222222222222222"
+        },
+        {
+          "rule": "position_loss",
+          "nodeId": "position:hightide-usdc"
+        }
+      ]
+    },
+    {
+      "positionId": "sky-susds",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "wsteth",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "usdc-idle-base",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    }
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "nodeId": "asset:1:0x3333333333333333333333333333333333333333",
+      "viaEdgeId": null,
+      "rule": "shock_origin",
+      "lossShare": 0.8,
+      "lossUsd": 5536,
+      "formula": "x = dropPct",
+      "inputs": {
+        "dropPct": 0.8
+      },
+      "lossUsdHigh": 8000
+    },
+    {
+      "step": 1,
+      "nodeId": "asset:1:0x4444444444444444444444444444444444444444",
+      "viaEdgeId": "backed_by:asset:1:0x4444444444444444444444444444444444444444>asset:1:0x3333333333333333333333333333333333333333",
+      "rule": "backing_passthrough",
+      "lossShare": 0.4,
+      "lossUsd": 0,
+      "formula": "drop(B) = s × drop(A)",
+      "inputs": {
+        "s": 0.5,
+        "dropA": 0.8
+      },
+      "lossUsdHigh": 0
+    },
+    {
+      "step": 1,
+      "nodeId": "market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "viaEdgeId": "collateralized_by:market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1>asset:1:0x3333333333333333333333333333333333333333",
+      "rule": "market_bad_debt",
+      "lossShare": 0.692,
+      "lossUsd": 5536,
+      "formula": "max(0, B − V·(1−x)) / S",
+      "inputs": {
+        "x": 0.8,
+        "B": 45000000,
+        "S": 50000000,
+        "V": 52000000,
+        "L": 0.915
+      },
+      "lossUsdHigh": 8000
+    },
+    {
+      "step": 2,
+      "nodeId": "venue:1:0x2222222222222222222222222222222222222222",
+      "viaEdgeId": "allocates_to:venue:1:0x2222222222222222222222222222222222222222>market:1:0xb1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "rule": "vault_socialization",
+      "lossShare": 0.2768,
+      "lossUsd": 5536,
+      "formula": "Σ allocation_m × lossShare_m / TVL",
+      "inputs": {
+        "allocationUsd": 32000000,
+        "lossShareMarket": 0.692,
+        "tvlUsd": 80000000
+      },
+      "lossUsdHigh": 8000
+    },
+    {
+      "step": 3,
+      "nodeId": "position:hightide-usdc",
+      "viaEdgeId": "deposits_into:position:hightide-usdc>venue:1:0x2222222222222222222222222222222222222222",
+      "rule": "position_loss",
+      "lossShare": 0.2768,
+      "lossUsd": 5536,
+      "formula": "valueUsd × lossShare_venue",
+      "inputs": {
+        "valueUsd": 20000,
+        "lossShareVenue": 0.2768
+      },
+      "lossUsdHigh": 8000
+    }
+  ],
+  "notModelled": [
+    {
+      "nodeId": "wallet:demo",
+      "reason": "Exit order is not modelled: withdrawals made before bad debt is realised are not modelled (phase 2).",
+      "code": "exit-order",
+      "usd": null,
+      "positionIds": []
+    }
+  ],
+  "resultKind": "range",
+  "basis": {
+    "low": "average borrower health, no liquidations",
+    "v": "average borrower health; the oracle does not follow the price, so nothing is liquidated",
+    "high": "borrowers at the liquidation limit"
+  },
+  "affectedUsd": 20000,
+  "unaffectedUsd": 80000,
+  "notModelledUsd": 0
+}

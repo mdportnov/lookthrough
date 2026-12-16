@@ -1,0 +1,243 @@
+{
+  "snapshotId": "demo",
+  "shocks": [
+    {
+      "type": "asset_price",
+      "assetId": "asset:1:0x5555555555555555555555555555555555555555",
+      "dropPct": 0.2,
+      "oracleFollows": "auto"
+    }
+  ],
+  "assumptions": {
+    "liquidationEfficiency": 0.9,
+    "ltvProfile": "market-average"
+  },
+  "totalLossUsd": {
+    "v": 0,
+    "low": 0,
+    "high": 1139.53488372
+  },
+  "totalLossShare": {
+    "v": 0,
+    "low": 0,
+    "high": 0.0113953488372
+  },
+  "positions": [
+    {
+      "positionId": "aave-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "steakhouse-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 1139.53488372
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0.0455813953488
+      },
+      "rules": [
+        "shock_origin",
+        "market_bad_debt",
+        "vault_socialization",
+        "position_loss"
+      ],
+      "exposedNotModelledUsd": 0,
+      "path": [
+        {
+          "rule": "shock_origin",
+          "nodeId": "asset:1:0x5555555555555555555555555555555555555555"
+        },
+        {
+          "rule": "market_bad_debt",
+          "nodeId": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"
+        },
+        {
+          "rule": "vault_socialization",
+          "nodeId": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+        },
+        {
+          "rule": "position_loss",
+          "nodeId": "position:steakhouse-usdc"
+        }
+      ]
+    },
+    {
+      "positionId": "hightide-usdc",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "sky-susds",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "wsteth",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    },
+    {
+      "positionId": "usdc-idle-base",
+      "lossUsd": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "lossShare": {
+        "v": 0,
+        "low": 0,
+        "high": 0
+      },
+      "rules": [],
+      "exposedNotModelledUsd": 0,
+      "path": []
+    }
+  ],
+  "trace": [
+    {
+      "step": 0,
+      "nodeId": "asset:1:0x5555555555555555555555555555555555555555",
+      "viaEdgeId": null,
+      "rule": "shock_origin",
+      "lossShare": 0.2,
+      "lossUsd": 0,
+      "formula": "x = dropPct",
+      "inputs": {
+        "dropPct": 0.2
+      },
+      "lossUsdHigh": 1139.53488372
+    },
+    {
+      "step": 1,
+      "nodeId": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "viaEdgeId": "collateralized_by:market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2>asset:1:0x5555555555555555555555555555555555555555",
+      "rule": "market_bad_debt",
+      "lossShare": 0,
+      "lossUsd": 0,
+      "formula": "max(0, B − V·(1−x)·η) / S",
+      "inputs": {
+        "x": 0.2,
+        "B": 400000000,
+        "S": 500000000,
+        "V": 900000000,
+        "L": 0.86,
+        "eta": 0.9
+      },
+      "lossUsdHigh": 1139.53488372
+    },
+    {
+      "step": 2,
+      "nodeId": "venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "viaEdgeId": "allocates_to:venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb>market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "rule": "vault_socialization",
+      "lossShare": 0,
+      "lossUsd": 0,
+      "formula": "Σ allocation_m × lossShare_m / TVL",
+      "inputs": {
+        "allocationUsd": 140000000,
+        "lossShareMarket": 0,
+        "tvlUsd": 400000000
+      },
+      "lossUsdHigh": 1139.53488372
+    },
+    {
+      "step": 3,
+      "nodeId": "position:steakhouse-usdc",
+      "viaEdgeId": "deposits_into:position:steakhouse-usdc>venue:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+      "rule": "position_loss",
+      "lossShare": 0,
+      "lossUsd": 0,
+      "formula": "valueUsd × lossShare_venue",
+      "inputs": {
+        "valueUsd": 25000,
+        "lossShareVenue": 0
+      },
+      "lossUsdHigh": 1139.53488372
+    }
+  ],
+  "notModelled": [
+    {
+      "nodeId": "market:1:0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "reason": "DEX depth and liquidation cascades are not modelled; proceeds use liquidationEfficiency.",
+      "code": "dex-depth",
+      "usd": 8750,
+      "positionIds": [
+        "steakhouse-usdc"
+      ]
+    },
+    {
+      "nodeId": "venue:1:0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "reason": "Shared Aave pool: the loss is an aggregate bound. Borrower-level health, e-mode, isolation mode and the protocol's own backstop (Umbrella) are not modelled.",
+      "code": "pooled-borrowers",
+      "usd": 30000,
+      "positionIds": [
+        "aave-usdc"
+      ]
+    },
+    {
+      "nodeId": "wallet:demo",
+      "reason": "Exit order is not modelled: withdrawals made before bad debt is realised are not modelled (phase 2).",
+      "code": "exit-order",
+      "usd": null,
+      "positionIds": []
+    }
+  ],
+  "resultKind": "bound",
+  "basis": {
+    "low": "liquidators recover 100% of the collateral",
+    "v": "liquidators recover 90%; average borrower health; the shared pool at its average health",
+    "high": "every borrower in the pool at the liquidation threshold"
+  },
+  "affectedUsd": 25000,
+  "unaffectedUsd": 75000,
+  "notModelledUsd": 0
+}

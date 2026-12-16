@@ -1,0 +1,21 @@
+.private-denylist
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+*.db
+*.db-journal
+*.sqlite
+lookthrough.config.json
+playwright-report/
+test-results/
+.DS_Store
+.vite/
+apps/web/dist-e2e-*/
+*.db-wal
+*.db-shm
+
+# incident replay frames: rebuilt offline from recorded.json.gz (pnpm replay:check)
+fixtures/incidents/*/frames/

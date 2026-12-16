@@ -19,3 +19,4 @@ apps/web/dist-e2e-*/
 
 # incident replay frames: rebuilt offline from recorded.json.gz (pnpm replay:check)
 fixtures/incidents/*/frames/
+!.env.example

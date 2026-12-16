@@ -9,7 +9,8 @@
     "test": "vitest run",
     "dev": "tsx watch src/cli.ts serve --demo --allow-origin http://localhost:5173 --allow-origin http://127.0.0.1:5173",
     "start": "tsx src/cli.ts serve",
-    "collect": "tsx src/cli.ts collect"
+    "collect": "tsx src/cli.ts collect",
+    "live": "tsx src/cli.ts serve --allow-origin http://localhost:5173 --allow-origin http://127.0.0.1:5173"
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",

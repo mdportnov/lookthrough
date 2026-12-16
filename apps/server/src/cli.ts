@@ -8,7 +8,7 @@ import { createApp } from "./api.ts";
 import { collectSnapshot } from "./collect.ts";
 import { type Config, ConfigError, emptyConfig, loadConfig } from "./config.ts";
 import { demoStoreParts, loadPresets } from "./demo.ts";
-import { DEFAULT_CONFIG } from "./paths.ts";
+import { DEFAULT_CONFIG, REPO_ROOT } from "./paths.ts";
 import { parseEvery, Scheduler } from "./schedule.ts";
 import { fixedStore, openStore, type SnapshotStore } from "./store.ts";
 import { WalletManager } from "./wallets.ts";
@@ -230,6 +230,8 @@ async function walletsCommand(args: CliArgs): Promise<void> {
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+  const envFile = join(REPO_ROOT, ".env.local");
+  if (existsSync(envFile)) process.loadEnvFile(envFile);
   main(process.argv.slice(2)).catch((e: unknown) => {
     console.error(e instanceof ConfigError || e instanceof Error ? `error: ${e.message}` : String(e));
     if (!(e instanceof ConfigError)) console.error(USAGE);

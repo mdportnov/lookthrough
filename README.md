@@ -1,190 +1,246 @@
-# Lookthrough
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" alt="Lookthrough logo" />
+</p>
 
-**See what your DeFi deposits actually depend on, and what you'd lose if one piece broke.**
+<h1 align="center">Lookthrough</h1>
 
-Lookthrough is an open-source, self-hosted, read-only risk dashboard for people who **lend** stablecoins in DeFi (Aave, Morpho vaults, ERC-4626 vaults). It turns a wallet into one dependency graph:
+<p align="center">
+  <b>See what your stablecoin yield actually stands on.</b><br/>
+  A self-hosted, read-only risk dashboard for people who lend stablecoins in DeFi.<br/>
+  It follows every dollar through vaults, markets, collateral and oracles, and tells you what could break.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mdportnov/lookthrough/actions/workflows/ci.yml"><img src="https://github.com/mdportnov/lookthrough/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-blue.svg" alt="License: Apache-2.0" /></a>
+  <img src="https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg" alt="Data: CC BY 4.0" />
+  <img src="https://img.shields.io/badge/read--only-no%20keys%2C%20no%20signing-0d9488" alt="Read-only" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Node-22-339933?logo=node.js&logoColor=white" alt="Node 22" />
+  <img src="https://img.shields.io/badge/viem-2-1E1E20" alt="viem" />
+  <img src="https://img.shields.io/badge/SQLite-node%3Asqlite-044a64?logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/chains-Ethereum%20%7C%20Base-627EEA?logo=ethereum&logoColor=white" alt="Chains" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/overview.png" alt="Overview screen on the demo portfolio" width="100%" />
+</p>
+
+---
+
+## Why Lookthrough
+
+A "USDC vault at 7%" is rarely just USDC. Your deposit is lent to markets, the markets take collateral,
+the collateral is often another yield token backed by something else, and every hop has an oracle and
+a curator who can change the rules. Portfolio trackers show balances; protocol dashboards show one protocol.
+None of them shows the whole chain for **your** money.
+
+Lookthrough builds that chain as a graph,
 
 ```
-wallet → position → vault / pool → market → collateral → what backs the collateral → oracle · curator · chain
+wallet → position → vault / pool → market → collateral → backing → oracle · curator · chain
 ```
 
-On top of that graph it computes:
+and answers the questions a lender actually has:
 
-- **Look-through exposure.** Exposure across the whole portfolio, broken down by protocol, venue, chain, collateral, issuer, oracle and curator. One dependency reached through five positions shows up once, with its real total.
-- **Exit ladder.** How much of _your_ position you can withdraw now, in 24h, in 7d and in 30d, given the free liquidity of the pool.
-- **Stress.** Shock any node (a collateral drops 80%, USDC depegs, an oracle fails, a vault is exploited) and watch the loss travel hop by hop to your money. Results come as a range (low · value · high) with an explicit "not modelled" list.
-- **Provenance.** Every number opens to its receipt: chain, block, contract and function, or the API URL, or the registry entry, or the formula and its inputs.
+- **What does my money depend on?** Look-through exposure on 8 axes (venue, collateral, issuer, oracle, curator, chain, …), with concentration measured rather than eyeballed.
+- **Can I get out?** An exit ladder per position: now, 24 h, 7 d, 30 d, including withdrawal queues and vault liquidity.
+- **What would it cost me if X breaks?** Stress scenarios computed through the graph, with honest results: an exact number, a range, an upper bound, or "not modelled". Never a fake point.
+- **Is the extra yield worth it?** Break-even: how many months of yield a scenario eats, and how rare it must be to pay off. It is not a probability, and the app says so.
+- **What is about to change?** Pending curator actions applied to your exposure ("in 3 days this cap can rise to $N"), plus "what changed since yesterday".
+- **Would it have warned me?** A replay of the Stream xUSD collapse (November 2025) on recorded on-chain data, with the rules frozen in git before the data was collected, and an explicit list of what it would have missed.
 
-Why it exists: in November 2025 Stream Finance's xUSD collapsed and left about $285M of linked debt across lending markets, plus indirect exposure through other synthetic dollars. Depositors of ordinary "USDC vaults" could not see that their money ended up backed by xUSD. Pool pages, including DefiLlama's Risk pages, look at one pool at a time. Lookthrough looks at **your whole portfolio**, locally and reproducibly.
+Every number has a receipt: click it and see the contract call, API response or registry entry it came from.
 
-> Status: **phase 1, integrated.** The engine, local API and web UI work end to end. The static demo runs the stress engine in your browser, and the same UI runs against the local API. Still open: a live run on a real wallet. Not financial advice. Lookthrough shows facts and mechanics, never recommendations.
+## Screens
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/exposure.png" alt="Exposure map" /><br/><b>Exposure</b>: every dollar followed to what it stands on.</td>
+    <td width="50%"><img src="docs/assets/stress.png" alt="Stress" /><br/><b>Stress</b>: pick something that could break, see how the loss travels.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/replay.png" alt="Incident replay" /><br/><b>Replay</b>: what Lookthrough would have shown during Stream xUSD.</td>
+    <td width="50%"><img src="docs/assets/changes.png" alt="Changes" /><br/><b>Changes</b>: value over time, what moved, what is scheduled.</td>
+  </tr>
+</table>
+
+Every metric and control has a **?** that explains what it is, how it is computed and how to read it.
+The Guide page collects them into a glossary.
+
+## Quick start
+
+Requires **Node 22** and **pnpm**. With [mise](https://mise.jdx.dev) both come from `.mise.toml`.
+
+```sh
+git clone https://github.com/mdportnov/lookthrough.git
+cd lookthrough
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open **http://localhost:5173**. This is the demo: a fictional $100,000 portfolio with made-up vaults
+(`Hightide`, `yUSD-demo`), no keys and no network. Everything works, including stress and replay.
+
+## Run it on your own wallet
+
+Lookthrough never asks for a private key and never signs anything. It only reads public chain state.
+
+**1. Describe your positions**, or skip this and let the app discover them (step 3).
+
+```sh
+cp lookthrough.config.example.json lookthrough.config.json
+chmod 600 lookthrough.config.json
+```
+
+Supported position types: `aave-v3` (by underlying asset), `morpho-vault-v1`, `morpho-vault-v2`,
+`erc4626` and `erc20`, on Ethereum (1) and Base (8453). Fluid, Maple, Sky and Lido positions are read
+through `erc4626` / `erc20` plus registry metadata.
+
+**2. Add your RPC endpoints** (optional, recommended).
+
+```sh
+cp .env.example .env.local     # git-ignored, loaded automatically by the server
+```
+
+Without your own endpoints Lookthrough falls back to public RPC (publicnode). That works, but the
+provider sees which address you query; the data-health panel in the app says so.
+
+**3. Start.**
+
+```sh
+pnpm --filter @lookthrough/server collect   # first snapshot → lookthrough.db
+pnpm live                                   # API on 127.0.0.1:8787 + UI on http://localhost:5173
+```
+
+In the UI, **Wallets → Add wallet** discovers positions for any address (Aave reserves, Morpho vaults,
+registry ERC-4626 / ERC-20 tokens) and shows progress stage by stage. From the terminal:
+`pnpm --filter @lookthrough/server exec tsx src/cli.ts wallets add <address>`.
+
+For fresh data without pressing Refresh, `serve --collect-every 6h` takes snapshots on a schedule.
+It is off by default, because each refresh is a set of RPC calls about your address.
+
+## What stays on your machine
+
+| Data                                    | Where it lives                                                          | In git  |
+| --------------------------------------- | ----------------------------------------------------------------------- | ------- |
+| Wallets and positions                   | `lookthrough.config.json` (mode 0600)                                   | ignored |
+| RPC URLs and keys                       | `.env.local`                                                            | ignored |
+| Snapshots and history                   | `lookthrough.db` (SQLite, mode 0600)                                    | ignored |
+| Replay frames                           | `fixtures/incidents/*/frames/`, rebuilt offline from `recorded.json.gz` | ignored |
+| Your own denylist for the privacy check | `.private-denylist`                                                     | ignored |
+
+- The API binds to `127.0.0.1` only and rejects DNS rebinding and cross-site requests (non-local `Host` → 421, foreign `Origin` → 403, non-JSON body → 415, body over 64 KB → 413).
+- Logs mask addresses as `0x1234…abcd`. Provider error text is never stored, since it can contain RPC keys.
+- On-chain token symbols are treated as untrusted input and sanitized before they reach the UI.
+- No telemetry, no accounts, no backend of ours.
+
+`pnpm check:privacy` fails on any line of your local `.private-denylist` and on any 40-hex address that
+is not listed in `fixtures/allowlist-addresses.txt` with a public source. CI runs it on every push;
+`node scripts/install-git-hooks.mjs` runs it before every commit.
 
 ## How it works
 
 ```mermaid
 flowchart LR
   subgraph sources["Sources (read-only)"]
-    RPC["EVM RPC<br/>Ethereum · Base<br/>multicall, one block per chain"]
-    MORPHO["Morpho REST API"]
-    REG["registry/*.yaml<br/>asset backing · oracles · curators"]
+    RPC["EVM RPC<br/>multicall, one block per chain"]
+    API["Protocol APIs<br/>Morpho · Fluid · Maple · DefiLlama"]
+    REG["registry/*.yaml<br/>backing · oracles · curators"]
   end
-
-  subgraph engine["Engine (TypeScript)"]
-    AD["@lookthrough/adapters<br/>aave-v3 · morpho v1/v2 · erc4626 · erc20"]
-    CORE["@lookthrough/core<br/>graph · exposure · exit · stress<br/>pure, no I/O"]
+  subgraph engine["Engine"]
+    AD["adapters<br/>aave-v3 · morpho v1/v2 · erc4626 · erc20"]
+    CORE["core (pure)<br/>graph · exposure · exit · stress<br/>yield · break-even · future · diff · replay"]
   end
-
   subgraph app["Apps"]
-    SRV["@lookthrough/server<br/>CLI + local API on 127.0.0.1<br/>SQLite snapshots"]
-    WEB["@lookthrough/web<br/>Overview · Exposure Map<br/>Stress Lab · Position"]
+    SRV["server<br/>CLI + local API · SQLite"]
+    WEB["web<br/>React UI · engine in a Web Worker"]
   end
-
-  SCHEMA[["@lookthrough/schema<br/>zod contract shared by all"]]
-
   RPC --> AD
-  MORPHO --> AD
+  API --> AD
   REG --> AD
   AD -- CollectInputs --> CORE
-  CORE -- Snapshot / StressResult --> SRV
-  SRV -- "/api/*" --> WEB
-  SCHEMA -.-> AD & CORE & SRV & WEB
+  CORE -- Snapshot --> SRV
+  SRV -- /api --> WEB
 ```
 
-1. **Collect.** Adapters read every configured position at a single pinned block per chain and record a `Fact` with its source for each number. A failing source marks only its own position; the rest still collect.
-2. **Build.** The core turns those inputs plus the registry into a `Snapshot`: the risk graph, positions with exit ladders, exposure on 8 axes, totals and signals.
-3. **Store and serve.** The server keeps snapshots in SQLite and serves them, plus stress runs, on a local-only API.
-4. **Explore.** The web app renders the graph as a sankey, animates stress waves along it and lets you click any number down to its source.
+1. **Collect.** Adapters read every position at one pinned block per chain; each number becomes a `Fact` with its source. A failing source affects only its own position.
+2. **Build.** The pure core turns the inputs plus the registry into a `Snapshot`: risk graph, exit ladders, exposure, yield, signals.
+3. **Serve.** The server stores snapshots in SQLite and serves them, along with stress runs, history, future projections and replays, on a local API.
+4. **Explore.** The web app renders it. In the static demo build the same engine runs in a Web Worker, so no server is needed.
 
-A more detailed walkthrough (package graph, data model, algorithms, stress pipeline, security model, tests) is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+The full picture (package graph, data model, algorithms with formulas, stress pipeline, security model)
+is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. Product decisions are in [docs/PRD.md](docs/PRD.md) (RU),
+the UI spec in [docs/redesign.md](docs/redesign.md), phase 2 in [docs/phase2-spec.md](docs/phase2-spec.md),
+and every contract change in [docs/contract-changes.md](docs/contract-changes.md).
 
 ## Repository layout
 
 ```
 packages/
-  schema/      zod schemas + inferred types + JSON Schema export (the frozen contract)
-  core/        pure engine: graph, look-through exposure, exit ladder, stress (no I/O, no node:*)
-  adapters/    on-chain and HTTP readers: viem multicall, Morpho REST, Aave v3, ERC-4626, ERC-20
+  schema/      zod contract shared by everything (+ JSON Schema export)
+  core/        pure engine: graph, exposure, exit, stress, yield, break-even, future, diff, replay
+  adapters/    on-chain and HTTP readers (viem multicall, Morpho, Aave v3, ERC-4626, Fluid, Maple, DefiLlama)
 apps/
-  server/      CLI (collect, serve) and local HTTP API (Hono, node:sqlite)
-  web/         React + Vite + Tailwind 4 UI ("Lens" design direction)
-registry/      assets.yaml · oracles.yaml · curators.yaml (CC BY 4.0, PR-editable)
+  server/      CLI (collect, serve, wallets) and the local HTTP API (Hono, node:sqlite)
+  web/         React 19 + Vite + Tailwind 4 UI
+registry/      what backs each asset, oracles, curators (CC BY 4.0, PR-editable)
 fixtures/
-  demo/        synthetic $100,000 portfolio, stress presets and expected results
-  recorded/    recorded public RPC/HTTP responses for offline contract tests
-scripts/       check-privacy.mjs, fixtures-check.mjs
-docs/          PRD.md (RU), ARCHITECTURE.md, design-direction.md, contract-changes.md
+  demo/        synthetic $100k portfolio, presets, history, expected results
+  recorded/    recorded public responses for offline adapter tests
+  incidents/   replay datasets: Stream xUSD, Nov 2025 (CC BY 4.0)
+scripts/       privacy check, fixtures check, incident recorder and replay check
+docs/          architecture, PRD, design specs, contract changes
 ```
-
-## Quick start (demo, no keys, no network)
-
-Requires Node 22 and pnpm (via [mise](https://mise.jdx.dev)).
-
-```bash
-pnpm install --frozen-lockfile
-pnpm --filter @lookthrough/server exec tsx src/cli.ts serve --demo --port 8787   # stays in the foreground
-```
-
-`serve` keeps running until Ctrl+C, so send requests from a second terminal (in the repo root):
-
-```bash
-curl http://127.0.0.1:8787/api/health
-curl http://127.0.0.1:8787/api/snapshot
-curl -X POST http://127.0.0.1:8787/api/stress -H 'content-type: application/json' \
-  -d @fixtures/demo/presets.yusd-collapse.request.json
-sed 's/"demo"/"latest"/' fixtures/demo/presets.yusd-collapse.request.json |
-  curl -X POST http://127.0.0.1:8787/api/stress -H 'content-type: application/json' -d @-
-```
-
-`snapshotId` is a snapshot id or `latest` (the newest stored snapshot).
-
-Web UI, same demo with no server: the stress engine runs in a Web Worker, so every slider position gives an exact result.
-
-```bash
-pnpm --filter @lookthrough/web build     # static site in apps/web/dist
-pnpm --filter @lookthrough/web preview   # http://localhost:4317, or serve apps/web/dist with any static server
-```
-
-The static build uses hash URLs (`/#/position/aave-usdc`) and relative asset paths, so it opens from any plain file server (`npx serve`, `python3 -m http.server`, GitHub Pages under a sub-path) with no SPA fallback, and every deep link survives a reload. Old clean links to `/map`, `/stress` and `/position` forward to their hash routes. `vite dev` keeps clean URLs; set `VITE_ROUTER=browser` at build time only for a host that rewrites unknown paths to `index.html`.
-
-Web UI against the local API:
-
-```bash
-VITE_DATA_SOURCE=http pnpm dev    # serve --demo on :8787 + Vite on :5173, /api proxied to the server
-```
-
-`VITE_DATA_SOURCE` selects the source. `local` is the default: bundled demo plus the engine in a worker. `http` uses the API, at `VITE_API_URL` or the dev proxy. `fixture` uses frozen preset results only.
-
-The demo portfolio is synthetic. The "Hightide" vault, `yUSD-demo` and `rUSD-demo` are fictional, and every number is made up. Placeholder addresses such as `0x2222…2222` are labelled "(demo address)" or "(fictional)".
-
-## Running on your own wallet
-
-1. Copy `lookthrough.config.example.json` to `lookthrough.config.json` (git-ignored) and list your wallets and positions. Supported: `aave-v3` (by underlying asset), `morpho-vault-v1`, `morpho-vault-v2`, `erc4626` (by vault) and `erc20` (by token), on Ethereum (1) and Base (8453).
-2. Put RPC URLs in the environment, never in the config: `LOOKTHROUGH_RPC_1`, `LOOKTHROUGH_RPC_8453` (or the names you set in `rpcEnv`). A chain without a URL is reported as a failed source.
-3. Collect and serve:
-
-```bash
-pnpm --filter @lookthrough/server collect   # one pinned block per chain → snapshot in lookthrough.db
-pnpm --filter @lookthrough/server start     # live API in the foreground; POST /api/collect takes a new snapshot
-```
-
-The database runs in WAL mode with a 5 s busy timeout, so `collect` can write while `start` serves. Every snapshot is validated before it is stored and again when it is read.
-
-Your addresses never leave your machine except as calls to your own RPC and the public Morpho API. `lookthrough.db` is created with mode 0600; keep `lookthrough.config.json` at 0600 too (`chmod 600 lookthrough.config.json`), the CLI warns otherwise. Logs mask wallets as `0x1234…abcd`. There is no telemetry.
 
 ## Local API
 
-| Method and path          | Returns                                                                   |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `GET /api/health`        | `{ ok, version, mode: "demo" \| "live", lastSnapshotAt }`                 |
-| `GET /api/snapshot`      | latest `Snapshot`                                                         |
-| `GET /api/snapshots`     | `{ items: { id, asOf, valueUsd }[] }`                                     |
-| `GET /api/snapshots/:id` | `Snapshot`                                                                |
-| `GET /api/presets`       | `{ items: StressPreset[] }`, built from the latest snapshot in live mode  |
-| `POST /api/stress`       | `StressResult` for a `StressRequest` body; `snapshotId` may be `"latest"` |
-| `POST /api/collect`      | `{ snapshotId }` (live mode only)                                         |
-
-The server binds to `127.0.0.1` (port 8787) and is hardened against DNS rebinding and CSRF:
-
-- a non-local `Host` gets 421;
-- a POST from a foreign `Origin` or a cross-site fetch gets 403;
-- a non-JSON POST gets 415, and a body over 64 KB gets 413;
-- CORS headers go only to origins you allow with `--allow-origin` or `LOOKTHROUGH_ALLOWED_ORIGINS`.
-
-`pnpm --filter @lookthrough/server dev` allows the Vite dev server on port 5173.
+| Method and path                                                                          | Returns                                                           |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `GET /api/health`                                                                        | mode, version, last snapshot, wallet count                        |
+| `GET /api/snapshot` · `/api/snapshots` · `/api/snapshots/:id`                            | latest snapshot, list, one snapshot                               |
+| `GET /api/presets` · `POST /api/stress`                                                  | suggested scenarios; result of a scenario                         |
+| `POST /api/breakeven`                                                                    | months of yield a scenario costs, break-even frequency, threshold |
+| `GET /api/timeline` · `GET /api/diff`                                                    | value over time; what changed between two snapshots               |
+| `GET /api/future`                                                                        | exposure after pending curator actions                            |
+| `GET` / `PUT /api/schedule`                                                              | scheduled collection                                              |
+| `GET` / `POST /api/wallets` · `DELETE /api/wallets/:id` · `GET /api/wallets/jobs/:jobId` | wallets and discovery jobs                                        |
+| `POST /api/collect`                                                                      | take a snapshot now (live mode)                                   |
+| `GET /api/replays` · `/api/replays/:id`                                                  | incident replays                                                  |
 
 ## Development
 
-```bash
-pnpm install --frozen-lockfile
-pnpm typecheck && pnpm lint && pnpm test
-pnpm fixtures:check     # rebuilds the demo snapshot and all stress presets with the engine, compares to fixtures
-pnpm check:privacy      # fails on any line from your local .private-denylist or an unlisted 40-hex address
-node scripts/install-git-hooks.mjs   # opt-in: run check:privacy as a git pre-commit hook
+```sh
+pnpm typecheck && pnpm lint && pnpm test   # test also rebuilds replay frames offline
+pnpm fixtures:check                        # engine output vs. frozen demo fixtures
+pnpm replay:check stream-xusd-2025-11      # replay is deterministic and its rules predate the data
+pnpm check:privacy
 pnpm --filter @lookthrough/web exec playwright install chromium
-pnpm --filter @lookthrough/web e2e        # static build on a plain file server, engine in a Web Worker
-pnpm --filter @lookthrough/web e2e:http   # same scenarios against serve --demo (started and stopped for you)
-pnpm --filter @lookthrough/adapters record   # re-record fixtures/recorded from public endpoints
+pnpm --filter @lookthrough/web e2e         # static build, engine in a Web Worker
+pnpm --filter @lookthrough/web e2e:http    # same scenarios against serve --demo
 ```
 
-`check:privacy` scans every tracked or staged file, including files with NUL bytes (scanned as latin1), for 40-hex addresses with or without `0x`, in any case, and inside ABI calldata words. Addresses must be in `fixtures/allowlist-addresses.txt` with a documented source; public contracts that only appear inside the recorded chain data are listed in the generated `fixtures/allowlist-recorded.txt` (`node scripts/allowlist-recorded.mjs`, refuses an unlisted account argument of a user-scoped call) and are accepted only in `fixtures/recorded/**`. The pre-commit hook is never installed for you.
-
-The contract in `packages/schema` and `fixtures/demo` is frozen. Changes go through `docs/contract-changes.md`.
+The contract in `packages/schema` is frozen per phase; changes go through `docs/contract-changes.md`.
 
 Contributions that help most:
 
-- **Registry entries.** What backs an asset, with a source link.
-- **Adapters for new protocols.** One file implementing the `Adapter` interface, plus recorded fixtures.
+- **Registry entries**: what backs an asset, with a source link.
+- **Adapters**: one file implementing the `Adapter` interface, plus recorded fixtures.
+- **Incident datasets**: a recorded, sourced replay of a real event.
 
 ## Roadmap
 
-- **Phase 1:** graph, exposure, exit ladder, aggregate stress, 4 screens, demo and self-host.
-- **Phase 2:**
-  - a replay of the xUSD incident on archive data;
-  - a break-even threshold instead of invented probabilities;
-  - a future graph from pending curator actions;
-  - realized vs. advertised yield.
-- **Phase 3:** run-on-the-vault simulation, whale outflow radar, change-point detection.
+- [x] **Phase 1**: risk graph, look-through exposure, exit ladder, stress with honest ranges, demo and self-host.
+- [x] **Phase 2**: realised vs. stated yield, break-even, future graph from pending curator actions, history and diffs, Stream xUSD replay.
+- [ ] **Phase 3**: run-on-the-vault simulation, whale outflow radar, change-point detection, alerts.
 
 ## License
 
-Code: Apache-2.0 (see `LICENSE`). Registry entries and incident datasets: CC BY 4.0.
+Code: [Apache-2.0](LICENSE). Registry entries and incident datasets: CC BY 4.0.
+
+Lookthrough is a research tool, not financial advice. It reads public data and can be wrong;
+every number links to its source so you can check it.

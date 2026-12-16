@@ -9,6 +9,7 @@
     "test": "vitest run",
     "build": "vite build",
     "dev": "vite",
+    "live": "VITE_DATA_SOURCE=http vite",
     "preview": "vite preview",
     "e2e": "playwright test",
     "e2e:fixture": "LT_E2E_SOURCE=fixture playwright test",

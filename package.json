@@ -15,6 +15,7 @@
     "fixtures:check": "node scripts/fixtures-check.mjs",
     "check:privacy": "node scripts/check-privacy.mjs",
     "dev": "pnpm --parallel --filter @lookthrough/server --filter @lookthrough/web dev",
+    "live": "pnpm --parallel --filter @lookthrough/server --filter @lookthrough/web live",
     "build": "pnpm -r build",
     "replay:check": "node scripts/incidents/replay-check.ts"
   },
